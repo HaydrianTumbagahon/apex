@@ -1,1 +1,51 @@
-@import "tailwindcss"
+@import "tailwindcss";
+@import "@fontsource-variable/archivo";
+@import "@fontsource/ibm-plex-mono";
+
+@theme {
+	--color-canvas: #080909;
+	--color-white: #ffffff;
+	--color-copy: #cfcfcf;
+	--color-muted: #8a8a8a;
+	--color-rule: rgb(255 255 255 / 20%);
+	--color-red: #e10600;
+	--gutter: clamp(20px, 4vw, 64px);
+	--font-archivo: "Archivo Variable", Archivo, sans-serif;
+	--font-plex: "IBM Plex Mono", monospace;
+	--text-section-title: clamp(2.5rem, 5vw, 5.5rem);
+	--text-bookend-title: clamp(3.5rem, 11vw, 11rem);
+	--text-body-copy: 18px;
+	--text-stat-label: 13px;
+	--text-stat-value: 16px;
+	--text-meta: 13px;
+	--leading-section-title: 0.92;
+	--leading-bookend-title: 0.88;
+	--leading-body-copy: 1.5;
+	--tracking-section-title: -0.02em;
+	--spacing-title-body: 24px;
+	--spacing-body-stats: 56px;
+	--spacing-stat-rows: 16px;
+	--spacing-kicker-title: 16px;
+	--spacing-title-optical: 0.04em;
+}
+
+html,
+body {
+	min-height: 100%;
+	overflow-x: clip;
+	background: #080909;
+	color: #ffffff;
+	font-family: "Archivo Variable", Archivo, sans-serif;
+}
+
+html {
+	scrollbar-width: none;
+}
+
+html::-webkit-scrollbar {
+	display: none;
+}
+
+body {
+	margin: 0;
+}

@@ -2,7 +2,7 @@
 // theta: 0 = in front of the nose, 90 = car's right side, 180 = behind, 270 = car's left side.
 // offsetX: how far the car is pushed sideways on screen (+ right, - left), as a share of screen width.
 export const shots = [
-  { id: 'hero',       theta: 325, phi: 10, dist: 1.15, target: [0, 0.06, 0],        offsetX: 0 },
+  { id: 'hero',       theta: 325, phi: 10, dist: 0.96, target: [0, 0.06, 0],        offsetX: 0 },
   { id: 'size',       theta: 270, phi: 78, dist: 1.6,  target: [0, 0, 0],           offsetX: 0.15 },
   { id: 'wheels',     theta: 300, phi: 8,  dist: 0.4,  target: [0.29, 0.06, -0.12], offsetX: -0.2 },
   { id: 'suspension', theta: 335, phi: 26, dist: 0.5,  target: [0.27, 0.08, -0.08], offsetX: 0.18 },
