@@ -10,7 +10,7 @@ function App() {
 
   return (
     <main className="min-h-screen text-white">
-      <div className="fixed inset-0 z-0">
+      <div className="fixed inset-0 z-0" id="canvas-wrap">
         <Scene />
       </div>
       <div className="pointer-events-none relative z-10">

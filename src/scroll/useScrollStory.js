@@ -1,173 +1,119 @@
-import { useLayoutEffect } from 'react'
-import gsap from 'gsap'
-import { ScrollTrigger } from 'gsap/ScrollTrigger'
-import Lenis from 'lenis'
-import 'lenis/dist/lenis.css'
-import { shots } from '../data/shots.js'
-import { story } from '../data/story.js'
-import { state, subscribe } from '../state.js'
-import { shotToPose } from '../scene/rigMath.js'
+import { useLayoutEffect } from 'react';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import Lenis from 'lenis';
+import 'lenis/dist/lenis.css';
+import { state, subscribe } from '../state';
+import { story } from '../data/story';
+import { shots } from '../data/shots';
+import { shotToPose } from '../scene/rigMath';
+import { TYPES, boundary, inner, fx } from '../choreo.js';
 
-gsap.registerPlugin(ScrollTrigger)
-
-const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-
-function shotEndPose(shot) {
-  const pose = shotToPose(shot)
-  if (!shot.to) return pose
-
-  return {
-    ...pose,
-    theta: shot.to.theta ?? pose.theta,
-    phi: shot.to.phi ?? pose.phi,
-    dist: shot.to.dist ?? pose.dist,
-    tx: shot.to.target?.[0] ?? pose.tx,
-    ty: shot.to.target?.[1] ?? pose.ty,
-    tz: shot.to.target?.[2] ?? pose.tz,
-  }
-}
+gsap.registerPlugin(ScrollTrigger);
 
 export function useScrollStory() {
   useLayoutEffect(() => {
-    let lenis
-    let tickerCallback
-    let unsubscribe = () => {}
+    const reduce = window.matchMedia(
+      '(prefers-reduced-motion: reduce)',
+    ).matches;
 
-    gsap.ticker.lagSmoothing(0)
+    const lenis = new Lenis({ lerp: reduce ? 1 : 0.1 });
+    const tick = (t) => lenis.raf(t * 1000);
+    gsap.ticker.add(tick);
+    gsap.ticker.lagSmoothing(0);
+    lenis.on('scroll', ScrollTrigger.update);
+    const sync = () => (state.mode === 'scroll' ? lenis.start() : lenis.stop());
+    sync();
+    const unsub = subscribe(sync);
 
-    const context = gsap.context(() => {
-      lenis = new Lenis({ lerp: prefersReducedMotion ? 1 : 0.1 })
-      lenis.stop()
+    const ctx = gsap.context(() => {
+      const secs = {};
+      document.querySelectorAll('#stage .ap-sec').forEach((el) => {
+        secs[el.dataset.id] = el;
+      });
 
-      tickerCallback = (time) => lenis.raf(time * 1000)
-      gsap.ticker.add(tickerCallback)
-      lenis.on('scroll', ScrollTrigger.update)
-
-      const updateLenis = () => {
-        if (state.mode === 'scroll') lenis.start()
-        else lenis.stop()
-      }
-
-      updateLenis()
-      unsubscribe = subscribe(updateLenis)
-
-      const storyById = new Map(story.map((item) => [item.id, item]))
-      const cameraTimeline = gsap.timeline({
+      // one timeline = the whole page; 1 unit = one screen of scroll
+      const tl = gsap.timeline({
         defaults: { immediateRender: false },
         scrollTrigger: {
           trigger: '#story',
           start: 'top top',
           end: 'bottom bottom',
-          scrub: prefersReducedMotion ? true : 1,
+          scrub: reduce ? true : 1,
           invalidateOnRefresh: true,
         },
-      })
+      });
 
-      let previousEndPose = shotEndPose(shots[0])
+      let t = 0;
+      let from = null;
+      story.forEach((item, i) => {
+        const last = i === story.length - 1;
+        const len = item.vh / 100 - (last ? 1 : 0);
+        const shot = shots.find((s) => s.id === item.id);
+        const pose = shotToPose(shot);
+        const t0 = t;
 
-      shots.forEach((shot, index) => {
-        const segment = storyById.get(shot.id).vh / 100
-        const segmentLength = index === shots.length - 1 ? segment - 1 : segment
-        const shotPose = shotToPose(shot)
-
-        if (index === 0) {
-          cameraTimeline.to({}, { duration: segmentLength })
-          return
-        }
-
-        cameraTimeline.fromTo(
-          state.scrollPose,
-          { ...previousEndPose },
-          { ...shotPose, duration: 1, ease: 'power2.inOut' },
-        )
-
-        const holdLength = segmentLength - 1
-        if (shot.to) {
-          const endPose = shotEndPose(shot)
-          cameraTimeline.fromTo(
+        if (i > 0) {
+          tl.fromTo(
             state.scrollPose,
-            { ...shotPose },
-            { ...endPose, duration: holdLength, ease: 'none' },
-          )
-          previousEndPose = endPose
-        } else {
-          cameraTimeline.to({}, { duration: holdLength })
-          previousEndPose = shotPose
+            { ...from },
+            { ...pose, duration: 1, ease: 'power2.inOut' },
+            t0,
+          );
+          boundary(
+            tl,
+            secs[story[i - 1].id],
+            secs[item.id],
+            item.transition || TYPES[(i - 1) % TYPES.length],
+            t0,
+          );
+          inner(tl, secs[item.id], t0 + 0.15);
+          if (!reduce) fx(tl, t0);
         }
-      })
 
-      const sizeIndex = shots.findIndex((shot) => shot.id === 'size')
-      const sizeSegmentStart = shots
-        .slice(0, sizeIndex)
-        .reduce((total, shot) => total + storyById.get(shot.id).vh / 100, 0)
-      const sizeSegmentLength = storyById.get('size').vh / 100
+        const hs = t0 + (i > 0 ? 1 : 0);
+        const hl = len - (i > 0 ? 1 : 0);
+        if (shot.to) {
+          const end = shotToPose({ ...shot, ...shot.to });
+          tl.fromTo(
+            state.scrollPose,
+            { ...pose },
+            { ...end, duration: hl, ease: 'none' },
+            hs,
+          );
+          from = end;
+        } else {
+          tl.to({}, { duration: hl }, hs);
+          from = pose;
+        }
 
-      cameraTimeline.fromTo(
-        state,
-        { measure: 0 },
-        { measure: 1, duration: 0.6, ease: 'power2.out' },
-        sizeSegmentStart + 1,
-      )
-      cameraTimeline.fromTo(
-        state,
-        { measure: 1 },
-        { measure: 0, duration: 0.3, ease: 'power2.in' },
-        sizeSegmentStart + sizeSegmentLength,
-      )
+        if (item.id === 'size') {
+          tl.fromTo(
+            state,
+            { measure: 0 },
+            { measure: 1, duration: 0.6, ease: 'power2.out' },
+            t0 + 1,
+          );
+          tl.fromTo(
+            state,
+            { measure: 1 },
+            { measure: 0, duration: 0.3, ease: 'power2.in' },
+            t0 + len,
+          );
+        }
+        t += len;
+      });
+    });
 
-      document.querySelectorAll('section[data-id]').forEach((section) => {
-        const revealElement = section.querySelector('[data-reveal]')
-        if (!revealElement) return
-
-        gsap.set(revealElement, { opacity: 0, y: 24 })
-        ScrollTrigger.create({
-          trigger: section,
-          start: () => `top top-=${window.innerHeight * 0.55}`,
-          end: 'bottom bottom',
-          invalidateOnRefresh: true,
-          onEnter: () => gsap.to(revealElement, {
-            opacity: 1,
-            y: 0,
-            duration: 0.6,
-            ease: 'power3.out',
-            overwrite: 'auto',
-          }),
-          onEnterBack: () => gsap.to(revealElement, {
-            opacity: 1,
-            y: 0,
-            duration: 0.6,
-            ease: 'power3.out',
-            overwrite: 'auto',
-          }),
-          onLeave: () => gsap.to(revealElement, {
-            opacity: 0,
-            y: 24,
-            duration: 0.4,
-            ease: 'power2.in',
-            overwrite: 'auto',
-          }),
-          onLeaveBack: () => gsap.to(revealElement, {
-            opacity: 0,
-            y: 24,
-            duration: 0.4,
-            ease: 'power2.in',
-            overwrite: 'auto',
-          }),
-        })
-      })
-
-      ScrollTrigger.refresh()
-    })
+    if (document.fonts?.ready)
+      document.fonts.ready.then(() => ScrollTrigger.refresh());
 
     return () => {
-      unsubscribe()
-      if (lenis && tickerCallback) gsap.ticker.remove(tickerCallback)
-      if (lenis) {
-        lenis.off('scroll', ScrollTrigger.update)
-        lenis.destroy()
-      }
-      context.revert()
-      gsap.ticker.lagSmoothing(500, 33)
-    }
-  }, [])
+      unsub?.();
+      ctx.revert();
+      gsap.ticker.remove(tick);
+      lenis.destroy();
+    };
+  }, []);
 }
+export default useScrollStory;
