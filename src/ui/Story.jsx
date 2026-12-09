@@ -272,7 +272,6 @@ function WheelStory({ item }) {
           className={`ap-panel ap-${stop.side} ap-wh-stop`}
           data-wheel-stop={stop.id}
           aria-hidden="true"
-          data-lenis-prevent
         >
           <Frame variant="c">
             <div className="ap-in">

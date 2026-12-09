@@ -10,7 +10,28 @@ function prefersReducedMotion() {
   return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 }
 
-function Driver({ driver }) {
+function relativeLuminance(color) {
+  const channels = [1, 3, 5].map((start) => {
+    const channel = Number.parseInt(color.slice(start, start + 2), 16) / 255;
+    return channel <= 0.04045
+      ? channel / 12.92
+      : ((channel + 0.055) / 1.055) ** 2.4;
+  });
+  return (
+    channels[0] * 0.2126 + channels[1] * 0.7152 + channels[2] * 0.0722
+  );
+}
+
+function teamTextColor(color) {
+  const backgroundLuminance = relativeLuminance(color);
+  const darkLuminance = relativeLuminance('#080909');
+  const contrast = (textLuminance) =>
+    (Math.max(backgroundLuminance, textLuminance) + 0.05) /
+    (Math.min(backgroundLuminance, textLuminance) + 0.05);
+  return contrast(darkLuminance) >= contrast(1) ? '#080909' : '#fff';
+}
+
+function Driver({ driver, teamLogo }) {
   const initials = driver.name
     .split(' ')
     .map((part) => part[0])
@@ -20,6 +41,11 @@ function Driver({ driver }) {
   return (
     <li className="ap-team-driver" data-fade>
       <div className="ap-team-driver-portrait">
+        <span
+          className="ap-team-driver-mark"
+          aria-hidden="true"
+          style={{ '--team-logo': `url("${teamLogo}")` }}
+        />
         {driver.photo && driver.photo !== 'TBA' ? (
           <img src={driver.photo} alt="" />
         ) : (
@@ -36,11 +62,51 @@ function Driver({ driver }) {
 
 function TeamDetail({ team, panelRef, closeRef, onClose }) {
   const logoScale = team.logoScale ?? 1;
+  const wideLogoTeams = ['audi', 'cadillac', 'red-bull-racing'];
   const description = Array.isArray(team.description)
     ? team.description
-    : team.description === 'TBA'
-      ? []
-      : [team.description];
+    : team.description && team.description !== 'TBA'
+      ? [team.description]
+      : [];
+  const driverPoints = team.drivers
+    .map((driver) => driver.points)
+    .filter((points) => Number.isFinite(points));
+  const topDriverPoints = driverPoints.length
+    ? Math.max(...driverPoints)
+    : 'TBA';
+  const stats = [
+    { label: 'Constructors’ position', value: team.standing?.position ?? 'TBA' },
+    { label: 'Points', value: team.standing?.points ?? 'TBA' },
+    { label: 'Race wins', value: team.standing?.wins ?? 'TBA' },
+    { label: 'Top driver points', value: topDriverPoints },
+  ];
+  const factRows = [...(team.facts ?? [])];
+  const generatedFacts = team.drivers.map((driver) => {
+    const values = [`${driver.points ?? 'TBA'} points`];
+    if (driver.wins !== undefined) values.push(`${driver.wins} wins`);
+    if (driver.note) values.push(driver.note);
+    return {
+      label: `${driver.number} ${driver.name}`,
+      value: values.join(' · '),
+    };
+  });
+  if (team.standing?.wins !== undefined) {
+    generatedFacts.push({
+      label: 'Constructors’ race wins',
+      value: `${team.standing.wins} wins`,
+    });
+  }
+  generatedFacts.forEach((fact) => {
+    const existingIndex = factRows.findIndex((row) => row.label === fact.label);
+    if (existingIndex < 0) factRows.push(fact);
+    else factRows[existingIndex] = fact;
+  });
+  const carInfo = [
+    { label: 'Car', value: team.car || 'TBA' },
+    { label: 'Power unit', value: team.pu || 'TBA' },
+    { label: 'Chassis', value: team.chassis || 'TBA' },
+    { label: 'Season', value: '2026' },
+  ];
 
   return (
     <div className="ap-team-overlay" onClick={onClose}>
@@ -52,7 +118,7 @@ function TeamDetail({ team, panelRef, closeRef, onClose }) {
         aria-labelledby={`ap-team-title-${team.slug}`}
         data-flip-id={`team-${team.slug}`}
         data-lenis-prevent
-        style={{ '--tc': team.color }}
+        style={{ '--tc': team.color, '--team-on': teamTextColor(team.color) }}
         onClick={(event) => event.stopPropagation()}
         onWheel={(event) => event.stopPropagation()}
         onTouchMove={(event) => event.stopPropagation()}
@@ -123,6 +189,27 @@ function TeamDetail({ team, panelRef, closeRef, onClose }) {
               </dl>
             </div>
             <div className="ap-team-driver-zone">
+              <section
+                className="ap-team-about"
+                aria-labelledby={`ap-team-about-${team.slug}`}
+              >
+                <h4 id={`ap-team-about-${team.slug}`} data-fade>
+                  About the team
+                </h4>
+                {description.map((paragraph, index) => (
+                  <p className="ap-team-description" data-fade key={index}>
+                    {paragraph}
+                  </p>
+                ))}
+              </section>
+              <div className="ap-team-stats" aria-label={`${team.name} stats`}>
+                {stats.map((stat) => (
+                  <div className="ap-team-stat" data-fade key={stat.label}>
+                    <span className="ap-team-stat-value">{stat.value}</span>
+                    <span className="ap-team-stat-label">{stat.label}</span>
+                  </div>
+                ))}
+              </div>
               <div className="ap-team-driver-list">
                 <ul
                   className="ap-team-drivers"
@@ -130,7 +217,11 @@ function TeamDetail({ team, panelRef, closeRef, onClose }) {
                   style={{ '--driver-count': team.drivers.length }}
                 >
                   {team.drivers.map((driver) => (
-                    <Driver key={driver.slug} driver={driver} />
+                    <Driver
+                      key={driver.slug}
+                      driver={driver}
+                      teamLogo={team.logo}
+                    />
                   ))}
                 </ul>
                 {team.reserves?.length > 0 && (
@@ -140,35 +231,44 @@ function TeamDetail({ team, panelRef, closeRef, onClose }) {
                   </p>
                 )}
               </div>
-              <section
-                className="ap-team-about"
-                aria-labelledby={`ap-team-about-${team.slug}`}
+              <div
+                className="ap-team-car-image"
+                data-fade
+                style={{
+                  '--team-logo': `url("${team.logo}")`,
+                  '--team-car-mark-size': wideLogoTeams.includes(team.slug)
+                    ? '140% auto'
+                    : 'auto 250%',
+                }}
               >
-                <h4 id={`ap-team-about-${team.slug}`} data-fade>
-                  About the team
-                </h4>
-                {team.description === 'TBA' ? (
-                  <p className="ap-team-description-placeholder" data-fade>
-                    Description coming soon
-                  </p>
-                ) : (
-                  description.map((paragraph, index) => (
-                    <p className="ap-team-description" data-fade key={index}>
-                      {paragraph}
-                    </p>
-                  ))
+                <span className="ap-team-car-mark" aria-hidden="true" />
+                {team.carImage && (
+                  <img
+                    src={team.carImage}
+                    alt={`${team.name} car`}
+                    loading="lazy"
+                    decoding="async"
+                  />
                 )}
-                {team.facts?.length > 0 && (
-                  <ul className="ap-stats ap-team-description-stats">
-                    {team.facts.map((fact) => (
-                      <li className="ap-stat" data-fade key={fact.label}>
-                        <span className="ap-sk">{fact.label}</span>
-                        <span className="ap-sv">{fact.value}</span>
-                      </li>
-                    ))}
-                  </ul>
-                )}
-              </section>
+              </div>
+              <div className="ap-team-car-info" data-fade>
+                {carInfo.map((item) => (
+                  <div className="ap-team-car-info-item" key={item.label}>
+                    <span className="ap-team-car-info-label">{item.label}</span>
+                    <span className="ap-team-car-info-value">{item.value}</span>
+                  </div>
+                ))}
+              </div>
+              {factRows.length > 0 && (
+                <ul className="ap-stats ap-team-description-stats">
+                  {factRows.map((fact) => (
+                    <li className="ap-stat" data-fade key={fact.label}>
+                      <span className="ap-sk">{fact.label}</span>
+                      <span className="ap-sv">{fact.value}</span>
+                    </li>
+                  ))}
+                </ul>
+              )}
             </div>
           </div>
         </div>

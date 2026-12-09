@@ -547,14 +547,6 @@ html::-webkit-scrollbar {
   .ap-hero {
     padding-bottom: 56px;
   }
-  .ap-wh-stop {
-    top: auto;
-    bottom: var(--gutter, 4vw);
-    max-height: 42dvh;
-    overflow-y: auto;
-    overscroll-behavior: contain;
-    translate: none;
-  }
   .ap-panel {
     background: rgba(8, 9, 10, 0.85);
     top: auto;
@@ -701,12 +693,7 @@ html::-webkit-scrollbar {
 }
 .ap-wh-stop {
   width: min(30rem, 38vw);
-  max-height: 72vh;
-  overflow-x: hidden;
-  overflow-y: auto;
-  overscroll-behavior: contain;
   opacity: 0;
-  translate: 0 -50%;
 }
 .ap-wh-items {
   margin: clamp(10px, 1.5vh, 16px) 0 0;
@@ -750,6 +737,45 @@ html::-webkit-scrollbar {
   color: #aaa;
   font-size: 0.68rem;
   text-transform: uppercase;
+}
+.ap-panel.ap-wh-stop {
+  top: 24px;
+  bottom: 24px;
+  margin-block: auto;
+  height: fit-content;
+  max-height: calc(100dvh - 48px);
+  transform: none;
+  translate: none;
+  overflow: visible;
+}
+@media (max-width: 767px) {
+  .ap-panel.ap-wh-stop {
+    left: var(--gutter);
+    right: var(--gutter);
+    width: auto;
+    min-width: 0;
+    top: auto;
+    bottom: max(16px, env(safe-area-inset-bottom));
+    margin-block: 0;
+    height: auto;
+    max-height: calc(100dvh - 32px);
+    transform: none;
+    translate: none;
+    overflow: visible;
+  }
+}
+@media (max-height: 700px) {
+  .ap-panel.ap-wh-stop .ap-body {
+    font-size: clamp(12px, min(1vw, 1.8vh), 16px);
+  }
+  .ap-panel.ap-wh-stop .ap-wh-items {
+    margin-top: 8px;
+    gap: 6px;
+  }
+  .ap-panel.ap-wh-stop .ap-wh-items li {
+    margin-top: 6px;
+    font-size: 0.78rem;
+  }
 }
 .ap-steering-image {
   display: block;
@@ -1146,6 +1172,8 @@ html::-webkit-scrollbar {
   pointer-events: none;
 }
 .ap-team-detail-scroll {
+  position: relative;
+  z-index: 1;
   width: 100%;
   height: 100%;
   overflow-y: auto;
@@ -1169,44 +1197,117 @@ html::-webkit-scrollbar {
   grid-template-areas: 'info drivers';
   align-items: stretch;
   gap: 0;
-  padding: clamp(28px, 5vw, 76px);
+  padding: 0;
 }
 .ap-team-detail-info {
   display: flex;
   grid-area: info;
   flex-direction: column;
   min-width: 0;
-  padding-right: clamp(24px, 4vw, 64px);
-  border-right: 1px solid rgba(255, 255, 255, 0.25);
+  container-type: inline-size;
+  gap: clamp(12px, 1.5vh, 20px);
+  --team-inset: clamp(28px, 5vw, 76px);
+  padding: var(--team-inset) clamp(24px, 4vw, 64px) var(--team-inset)
+    var(--team-inset);
+  border-right: 1px solid color-mix(in srgb, var(--team-on) 45%, transparent);
+  background: var(--tc);
+  color: var(--team-on);
+}
+.ap-team-detail-info > * {
+  margin-block: 0;
+}
+.ap-team-detail-info .ap-team-full,
+.ap-team-detail-info .ap-team-leadership span,
+.ap-team-detail-info .ap-team-facts dt,
+.ap-team-detail-info .ap-team-facts dd {
+  color: var(--team-on);
+}
+.ap-team-detail-info .ap-team-facts div {
+  border-color: color-mix(in srgb, var(--team-on) 45%, transparent);
 }
 .ap-team-detail-logo {
   display: grid;
-  width: 100%;
+  box-sizing: border-box;
+  width: calc(100% + var(--team-inset) + clamp(24px, 4vw, 64px));
   height: clamp(10rem, 24vh, 18rem);
   flex: none;
-  margin-bottom: clamp(16px, 2.5vh, 28px);
-  overflow: hidden;
+  flex-shrink: 0;
+  margin: 0 calc(-1 * clamp(24px, 4vw, 64px)) 0 calc(-1 * var(--team-inset));
+  padding: clamp(16px, 2vw, 28px);
+  background: #080909;
+  overflow: visible;
   place-items: center;
 }
 .ap-team-detail-logo img {
   display: block;
+  justify-self: start;
+  width: 100%;
+  height: 100%;
   max-width: var(--logo-max-width, 100%);
   max-height: var(--logo-max-height, 100%);
   object-fit: contain;
   transform: scale(var(--logo-scale, 1));
+  transform-origin: left center;
 }
 .ap-team-detail-title {
-  margin: 0 0 8px;
-  padding: 10px 16px;
-  background: var(--accent-red);
-  color: var(--on-red);
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  color: var(--team-on);
   text-shadow: none;
-  font-size: clamp(2rem, 5vw, 5rem);
+  font-size: clamp(1.4rem, 9cqi, 4rem);
   font-weight: 900;
   line-height: 0.95;
-  overflow-wrap: anywhere;
+  overflow-wrap: normal;
+  word-break: normal;
+  hyphens: manual;
   text-wrap: balance;
+  text-align: left;
   text-transform: uppercase;
+}
+.ap-team-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(8px, 1vw, 16px);
+}
+.ap-team-stat {
+  display: flex;
+  min-width: 0;
+  min-height: clamp(5rem, 9vh, 7rem);
+  flex-direction: column;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px;
+  border: var(--frame-w) solid rgba(255, 255, 255, 0.25);
+}
+.ap-team-stat-value {
+  color: #fff;
+  font: 500 clamp(1.15rem, 2vw, 2rem) / 1.1 'IBM Plex Mono', monospace;
+  overflow-wrap: anywhere;
+}
+.ap-team-stat-label {
+  color: #a8a8a8;
+  font: 400 10px/1.3 'IBM Plex Mono', monospace;
+  text-transform: uppercase;
+}
+.ap-team-driver-mark {
+  position: absolute;
+  top: 0;
+  left: 15%;
+  z-index: 0;
+  width: 70%;
+  height: 70%;
+  pointer-events: none;
+  background-color: #fff;
+  opacity: 0.07;
+  -webkit-mask-image: var(--team-logo);
+  mask-image: var(--team-logo);
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center top;
+  mask-position: center top;
+  -webkit-mask-size: contain;
+  mask-size: contain;
 }
 .ap-team-full {
   margin: 0 0 clamp(18px, 2.5vh, 28px);
@@ -1275,10 +1376,74 @@ html::-webkit-scrollbar {
   min-width: 0;
   min-height: 0;
   grid-area: drivers;
-  grid-template-rows: auto auto minmax(0, 1fr);
+  grid-template-rows: none;
   align-content: start;
   gap: clamp(16px, 2.5vh, 28px);
-  padding-left: clamp(24px, 4vw, 64px);
+  padding: clamp(28px, 5vw, 76px);
+}
+.ap-team-detail .ap-team-car-image {
+  box-sizing: border-box;
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  aspect-ratio: 4.25 / 1;
+  padding: clamp(2px, 0.45vw, 6px) 3.5%;
+  overflow: hidden;
+  border: var(--frame-w) solid rgba(255, 255, 255, 0.25);
+  background: var(--tc);
+}
+.ap-team-detail .ap-team-car-image img {
+  display: block;
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: left center;
+}
+.ap-team-detail .ap-team-car-mark {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: 0;
+  z-index: 0;
+  left: 0;
+  background-color: var(--team-on);
+  opacity: 0.13;
+  pointer-events: none;
+  -webkit-mask-image: var(--team-logo);
+  mask-image: var(--team-logo);
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: right -12% center;
+  mask-position: right -12% center;
+  -webkit-mask-size: var(--team-car-mark-size, auto 250%);
+  mask-size: var(--team-car-mark-size, auto 250%);
+}
+.ap-team-detail .ap-team-car-info {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(8px, 1vw, 16px);
+}
+.ap-team-detail .ap-team-car-info-item {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+  padding: 10px 12px;
+  border: var(--frame-w) solid rgba(255, 255, 255, 0.25);
+}
+.ap-team-detail .ap-team-car-info-label {
+  color: #a8a8a8;
+  font: 400 10px/1.3 'IBM Plex Mono', monospace;
+  text-transform: uppercase;
+}
+.ap-team-detail .ap-team-car-info-value {
+  color: #fff;
+  font: 500 clamp(0.9rem, 1.4vw, 1.25rem) / 1.2 'IBM Plex Mono', monospace;
+  overflow-wrap: anywhere;
 }
 .ap-team-driver-list {
   min-width: 0;
@@ -1320,6 +1485,8 @@ html::-webkit-scrollbar {
   overflow-wrap: anywhere;
 }
 .ap-team-drivers {
+  position: relative;
+  z-index: 1;
   display: grid;
   width: 100%;
   grid-template-columns: repeat(var(--driver-count), minmax(0, 1fr));
@@ -1337,6 +1504,7 @@ html::-webkit-scrollbar {
 }
 .ap-team-driver-portrait {
   position: relative;
+  isolation: isolate;
   width: 100%;
   aspect-ratio: 3 / 4;
   overflow: hidden;
@@ -1359,8 +1527,12 @@ html::-webkit-scrollbar {
   height: 100%;
   object-fit: cover;
   object-position: center top;
+  position: relative;
+  z-index: 1;
 }
 .ap-team-driver-placeholder {
+  position: relative;
+  z-index: 1;
   display: grid;
   width: 100%;
   height: 100%;
@@ -1407,6 +1579,7 @@ html::-webkit-scrollbar {
   width: 20px;
   height: 1px;
   background: currentColor;
+  z-index: 2;
   transform: translate(-50%, -50%) rotate(45deg);
 }
 .ap-team-close span + span {
@@ -1449,29 +1622,35 @@ html::-webkit-scrollbar {
     grid-template-columns: minmax(0, 1fr);
     grid-template-areas: 'info' 'drivers';
     align-content: start;
-    gap: 18px;
-    padding: 64px 20px 24px;
+    gap: 0;
+    padding: 0;
   }
   .ap-team-detail-info {
-    padding-right: 0;
-    padding-bottom: 18px;
+    --team-inset: 64px;
+    padding: 64px 20px 24px;
     border-right: 0;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.25);
+    border-bottom: 1px solid color-mix(in srgb, var(--team-on) 45%, transparent);
   }
   .ap-team-detail-logo {
-    width: 100%;
+    width: calc(100% + 40px);
     height: clamp(9rem, 22vh, 14rem);
-    margin-bottom: 16px;
+    margin: 0 -20px;
+    padding: 16px 20px;
+  }
+  .ap-team-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .ap-team-detail .ap-team-car-info {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .ap-team-driver-zone {
-    padding: 0;
+    padding: 0 20px 24px;
   }
   .ap-team-drivers {
     gap: 12px;
   }
   .ap-team-detail-title {
     margin-bottom: 18px;
-    font-size: clamp(1.8rem, 9vw, 3rem);
   }
   .ap-team-leadership {
     gap: 12px;
