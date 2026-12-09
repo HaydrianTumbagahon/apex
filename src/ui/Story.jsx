@@ -13,7 +13,7 @@ const FRAMES = ['a', 'b', 'c'];
 const TYPE_AT = typesFor(story);
 const TOTAL_VH = story.reduce((s, i) => s + i.vh, 0);
 
-function Hero({ item }) {
+function Hero({ item, scrollControl, mode }) {
   return (
     <div className="ap-hero">
       <h1 className="ap-hero-title" data-intro style={{ opacity: 0 }}>
@@ -22,24 +22,27 @@ function Hero({ item }) {
       <p className="ap-hero-body" data-intro style={{ opacity: 0 }}>
         {item.body}
       </p>
-      <span
+      <button
+        type="button"
         className="ap-arrow"
+        aria-label="Start"
         data-intro
         style={{ opacity: 0 }}
-        aria-hidden="true"
+        onClick={() => {
+          if (mode === 'scroll') scrollControl.scrollToSection('what-is-f1');
+        }}
       >
         <svg
           className="ap-arrow-s"
-          viewBox="0 0 24 40"
-          width="24"
-          height="40"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="1.5"
+          viewBox="0 0 24 24"
+          width="20"
+          height="20"
+          fill="currentColor"
+          aria-hidden="true"
         >
-          <path d="M12 2v32M3 25l9 10 9-10" />
+          <path d="M8 5v14l11-7z" />
         </svg>
-      </span>
+      </button>
     </div>
   );
 }
@@ -278,22 +281,22 @@ function WheelStory({ item }) {
                   <h2 className="ap-title">
                     <Words text={stop.title} />
                   </h2>
-                  {stop.printed && (
-                    <p className="ap-wh-printed" data-fade>
-                      Printed on the wheel: {stop.printed}
-                    </p>
-                  )}
-                  {index === 0 && (
-                    <p className="ap-body" data-fade>
-                      {item.body}
-                    </p>
-                  )}
-                  {stop.body && (
-                    <p className="ap-body" data-fade>
-                      {stop.body}
-                    </p>
-                  )}
                 </div>
+                {stop.printed && (
+                  <p className="ap-wh-printed" data-fade>
+                    Printed on the wheel: {stop.printed}
+                  </p>
+                )}
+                {index === 0 && (
+                  <p className="ap-body" data-fade>
+                    {item.body}
+                  </p>
+                )}
+                {stop.body && (
+                  <p className="ap-body" data-fade>
+                    {stop.body}
+                  </p>
+                )}
                 {stop.items?.length > 0 && (
                   <ul className="ap-facts ap-wh-items">
                     {stop.items.map((entry, entryIndex) => (
@@ -367,7 +370,11 @@ export default function Story({ teamsScrollControl }) {
             }
           >
             {i === 0 ? (
-              <Hero item={item} />
+              <Hero
+                item={item}
+                scrollControl={teamsScrollControl}
+                mode={mode}
+              />
             ) : item.layout === 'teams' ? (
               <Teams item={item} scrollControl={teamsScrollControl} />
             ) : item.layout === 'tracks' ? (

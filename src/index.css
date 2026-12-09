@@ -154,8 +154,13 @@ html::-webkit-scrollbar {
   margin: 0 0 8px;
 }
 .ap-wh-redhead {
-  width: 100%;
+  width: auto;
   box-sizing: border-box;
+}
+.ap-wh-stop .ap-wh-redhead .ap-title {
+  margin: 0 0 8px;
+  padding: 0;
+  background: transparent;
 }
 
 .ap-panel {
@@ -539,12 +544,16 @@ html::-webkit-scrollbar {
 }
 
 @media (max-width: 767px) {
+  .ap-hero {
+    padding-bottom: 56px;
+  }
   .ap-wh-stop {
     top: auto;
     bottom: var(--gutter, 4vw);
     max-height: 42dvh;
     overflow-y: auto;
     overscroll-behavior: contain;
+    translate: none;
   }
   .ap-panel {
     background: rgba(8, 9, 10, 0.85);
@@ -693,8 +702,11 @@ html::-webkit-scrollbar {
 .ap-wh-stop {
   width: min(30rem, 38vw);
   max-height: 72vh;
-  overflow: hidden;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
   opacity: 0;
+  translate: 0 -50%;
 }
 .ap-wh-items {
   margin: clamp(10px, 1.5vh, 16px) 0 0;
@@ -707,6 +719,9 @@ html::-webkit-scrollbar {
   font-family: 'IBM Plex Mono', monospace;
   font-size: 10px;
   line-height: 1.4;
+}
+.ap-wh-redhead + .ap-body {
+  margin-top: 8px;
 }
 .ap-wh-items li {
   display: grid;
@@ -776,6 +791,14 @@ html::-webkit-scrollbar {
   width: min(100%, 46rem);
   height: var(--rb-h);
   transform: translate(-50%, -50%);
+}
+@media (min-width: 768px) {
+  .ap-read-view {
+    --read-inset: clamp(24px, 3.5vw, 64px);
+  }
+  .ap-read-col {
+    width: min(calc(100% - 2 * var(--read-inset)), 46rem);
+  }
 }
 .ap-rb {
   position: absolute;
@@ -896,27 +919,40 @@ html::-webkit-scrollbar {
   position: absolute;
   right: 0;
   bottom: 0;
-  color: var(--color-red, #e10600);
+  display: grid;
+  width: 48px;
+  height: 48px;
+  min-width: 44px;
+  min-height: 44px;
+  place-items: center;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  border-radius: 50%;
+  background: transparent;
+  color: #fff;
+  pointer-events: auto;
+  cursor: pointer;
+  transition:
+    background-color 160ms ease,
+    border-color 160ms ease,
+    color 160ms ease;
+}
+.ap-arrow:hover,
+.ap-arrow:focus-visible {
+  border-color: var(--accent-red);
+  background: var(--accent-red);
+  color: var(--on-red);
+}
+.ap-arrow:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
 }
 .ap-arrow-s {
   display: block;
-  animation: ap-arrow 1.6s ease-in-out infinite;
-}
-@keyframes ap-arrow {
-  0%,
-  100% {
-    transform: translateY(0);
-    opacity: 0.35;
-  }
-  50% {
-    transform: translateY(10px);
-    opacity: 1;
-  }
 }
 @media (prefers-reduced-motion: reduce) {
-  .ap-arrow-s {
-    animation: none;
-    opacity: 1;
+  .ap-arrow {
+    transition: none;
   }
 }
 
