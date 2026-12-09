@@ -1,16 +1,14 @@
-# React + Vite
+# Apex
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Apex is an interactive Formula 1 learning experience built around a 3D 2026 car. Scroll through the car's systems, inspect the model in an exploratory view, and explore circuits, teams, tyres and race-weekend topics. The site also includes a dedicated steering-wheel showcase and locally bundled visual assets.
 
-Currently, two official plugins are available:
+## Technology
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- React 19 and Vite
+- Tailwind CSS v4
+- Three.js with React Three Fiber and Drei
+- GSAP and ScrollTrigger for scroll-linked sequences
+- Lenis for smooth scrolling
+- Archivo and IBM Plex Mono typography
 
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+The experience is a client-side web application. Site content and visual assets are served from the project; no server API credentials are required by the frontend.

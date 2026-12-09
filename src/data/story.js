@@ -1,424 +1,495 @@
+import { circuits } from './circuits.js';
+import { wheelStops } from './wheelStops.js';
+
 export const story = [
   {
     id: 'hero',
-    vh: 260,
+    vh: 150,
     side: 'left',
-    title: 'Anatomy of an F1 car',
-    body: 'Click the car to turn it yourself. Scroll to see how it is built.',
+    exit: true,
+    title: 'Apex',
+    body: 'Learn Formula 1 through the 2026 Red Bull RB22, from its parts to the paddock.',
   },
 
   {
     id: 'what-is-f1',
-    vh: 280,
-    side: 'right',
-    title: 'The top class of single-seater racing',
-    body: 'Formula 1 is run by the FIA and has crowned a champion every year since 1950. Each car is a purpose-built prototype: open wheels, open cockpit, a hybrid engine behind the driver and rear-wheel drive.',
-    stats: [
-      { label: 'First championship', value: '1950' },
-      { label: 'Grands Prix a season', value: '22–24' },
-      { label: 'Peak power', value: '1,000+ hp' },
-      { label: 'Minimum weight', value: '768 kg' },
-    ],
-    facts: [
-      "Two titles are decided every year: the Drivers' and the Constructors' championship.",
-      'Downforce pushes the car into the track, so it corners at forces a road car cannot reach.',
-    ],
-  },
-
-  {
-    id: 'size',
-    vh: 260,
-    side: 'left',
-    title: 'Smaller by rule',
-    body: 'For 2026 the FIA cut the maximum wheelbase by 200 mm and the car width by 100 mm. Minimum weight dropped from 800 kg to 768 kg.',
-    stats: [
-      { label: 'Max wheelbase', value: '3,400 mm' },
-      { label: 'Width', value: '1,900 mm' },
-      { label: 'Min. weight', value: '768 kg' },
-    ],
-  },
-
-  {
-    id: 'wheels',
-    vh: 320,
-    side: 'right',
-    title: 'Same rim, smaller tyre',
-    body: 'Rims stay at 18 inches. The 2026 Pirelli tyres are narrower and slightly smaller in diameter than before.',
-    stats: [
-      { label: 'Rim', value: '18 in' },
-      { label: 'Front tyre', value: 'Ø 705 · R 352.5 · W 280 mm' },
-      { label: 'Rear tyre', value: 'Ø 710 · R 355 · W 375 mm' },
-    ],
-    facts: [
-      'Pirelli is the only tyre supplier.',
-      'In a dry race every driver must use at least two different dry compounds, which means at least one pit stop.',
-      'Soft, medium and hard slicks cover dry tracks. Intermediates and full wets handle rain.',
-      'Each compound grips best inside a narrow temperature window.',
-    ],
-  },
-
-  {
-    id: 'suspension',
-    vh: 260,
-    side: 'left',
-    title: 'Where the wheel meets the car',
-    body: 'Wishbones and push or pull rods link each wheel to the chassis. Springs and dampers control the movement, and carbon brake discs sit inside the wheel.',
-    facts: [
-      'Suspension sets the ride height and keeps the tyres in contact with the track.',
-      'Carbon-carbon brake discs and pads routinely exceed 1,000 °C.',
-      'Rear brakes are brake-by-wire, so friction braking can be blended with energy recovery from the electric motor.',
-    ],
-  },
-
-  {
-    id: 'front-wing',
-    vh: 260,
-    side: 'right',
-    title: 'The first part to meet the air',
-    body: 'The front wing sets how air flows over and under the whole car. In 2026 the front and rear wings are active and can change shape in set zones.',
-    facts: [
-      'Movable elements adjust to cut drag on straights or add downforce in corners.',
-      'The old DRS flap no longer exists.',
-    ],
-  },
-
-  {
-    id: 'cockpit',
-    vh: 260,
-    side: 'left',
-    title: 'The survival cell',
-    body: "The driver sits low inside a carbon-fibre monocoque. The halo, a titanium frame above the cockpit, protects the driver's head.",
-    facts: [
-      'The tub is carbon fibre bonded to an aluminium honeycomb core.',
-      'It must pass frontal, side, rear and roll-over crash tests before the car may race.',
-      "The HANS device protects the driver's neck, and the seat is moulded to each driver.",
-    ],
-  },
-
-  {
-    id: 'power',
-    vh: 260,
-    side: 'right',
-    title: 'Engine, motor and battery',
-    body: 'The hybrid power unit pairs a 1.6-litre V6 turbo engine with a far stronger electric motor-generator and a battery.',
-    stats: [
-      { label: 'Engine', value: '1.6 L V6 turbo' },
-      { label: 'Maximum revs', value: '15,000 rpm' },
-      { label: 'Electric motor (MGU-K)', value: '350 kW' },
-    ],
-    facts: [
-      "The RB22 runs the Red Bull Ford DM01, Red Bull's first in-house power unit, named after founder Dietrich Mateschitz.",
-      'The MGU-H is gone for 2026, so electric power comes mainly from the MGU-K.',
-      'Power is split almost evenly between the engine and electricity.',
-      'The fuel is 100% advanced sustainable fuel.',
-    ],
-  },
-
-  {
-    id: 'rear-wing',
-    vh: 260,
-    side: 'left',
-    title: 'Downforce at the back',
-    body: 'The rear wing balances the front wing and flattens on the straights too. The FIA expects about 30 % less downforce and 55 % less drag than the previous cars.',
-  },
-
-  {
-    id: 'floor',
-    vh: 260,
-    side: 'right',
-    title: 'Downforce from underneath',
-    body: 'The floor and diffuser speed up the air under the car and pull it toward the track. The 2026 floor is 100 mm narrower.',
-    facts: [
-      'Most of the downforce comes from the floor, through ground-effect tunnels.',
-      'Ride height and floor shape are tightly controlled by the rules.',
-    ],
-  },
-
-  {
-    id: 'steering',
-    vh: 420,
-    side: 'left',
-    title: 'A control centre weighing a few hundred grams',
-    body: 'The steering wheel is a removable carbon-fibre unit with a display, shift lights and 20 to 30 or more controls. Layouts differ by team and driver, and drivers learn them in the simulator to work every control by feel.',
-    cards: [
-      { k: 'Paddle', t: 'Upshift', d: 'The right paddle changes up a gear.' },
+    vh: 580,
+    layout: 'read',
+    solid: true,
+    dim: 0,
+    chapter: 'Formula 1',
+    title: 'What is Formula 1?',
+    body: 'Formula 1 stands at the absolute summit of international single-seater open-wheel motor racing.',
+    blocks: [
       {
-        k: 'Paddle',
-        t: 'Downshift',
-        d: 'The left paddle changes down a gear.',
+        h: 'The top of motorsport',
+        p: [
+          'Formula 1 stands at the absolute summit of international single-seater open-wheel motor racing. It is the category where the world’s fastest purpose-built racing cars, the most skilled drivers, and the most advanced engineering teams compete under the strictest regulations.',
+          'Governed by the Fédération Internationale de l’Automobile (FIA), Formula 1 has run continuously since 1950 and has evolved from relatively simple front-engined machines into today’s highly sophisticated hybrid prototypes.',
+        ],
       },
       {
-        k: 'Paddle',
-        t: 'Clutch',
-        d: 'One or two paddles for race starts and leaving the pits. There is no clutch pedal.',
+        h: 'The 2026 car',
+        p: [
+          'An F1 car is an open-wheel, open-cockpit, mid-engined, rear-wheel-drive racing car designed solely for the track. In 2026 the cars are lighter, shorter and narrower than the previous generation, yet they still produce well over 1,000 horsepower at peak hybrid deployment and generate extreme aerodynamic downforce.',
+        ],
+        stats: [
+          { label: 'Peak power', value: '1,000+ hp' },
+          { label: 'Driver forces', value: '>5 g' },
+        ],
       },
       {
-        k: 'Pit',
-        t: 'Pit limiter',
-        d: 'Holds the car at the pit-lane speed limit.',
-      },
-      { k: 'Team', t: 'Radio', d: 'Opens the line to the pit wall.' },
-      {
-        k: 'Balance',
-        t: 'Brake bias',
-        d: 'Plus and minus buttons move braking force between the front and rear wheels.',
-      },
-      {
-        k: 'Balance',
-        t: 'Differential',
-        d: 'Settings for corner entry, mid-corner and exit.',
+        h: 'Speed and braking',
+        p: [
+          'Drivers experience lateral and longitudinal forces exceeding 5 g. Top speeds regularly exceed 330 km/h on the longest straights, while braking distances from those speeds are astonishingly short thanks to carbon-carbon brakes and energy recovery systems.',
+        ],
+        stats: [
+          { label: 'Top speeds', value: '>330 km/h' },
+          { label: 'Driver forces', value: '>5 g' },
+        ],
       },
       {
-        k: 'Power',
-        t: 'Power modes',
-        d: 'Dials that choose how the power unit works and load preset maps for starts, safety cars and wet races.',
-      },
-      {
-        k: 'Power',
-        t: 'Overtake button',
-        d: 'Deploys extra stored electrical energy.',
-      },
-      {
-        k: 'Data',
-        t: 'Mark',
-        d: 'Flags a moment in the telemetry for the engineers to review later.',
-      },
-      { k: 'Driver', t: 'Drink', d: 'Delivers fluid to the driver.' },
-      {
-        k: 'Display',
-        t: 'Shift lights and screen',
-        d: 'LEDs flash at the best shift point. The screen shows gear, lap time, battery charge, tyres, temperatures and warnings.',
+        h: 'Engineering and strategy',
+        p: [
+          'What truly separates Formula 1 from every other form of motorsport is the combination of pure racing, technological intensity, strategic complexity and global scale. Teams design and build almost every major component of the car themselves within a tightly controlled set of technical rules. The result is a continuous arms race in aerodynamics, materials science, power-unit efficiency and electronics.',
+        ],
       },
     ],
   },
 
   {
     id: 'rules',
-    vh: 440,
-    side: 'right',
-    title: 'A rulebook that changes every year',
-    body: 'Sporting regulations say how the competition runs. Technical regulations say how cars must be built. The FIA updates both almost every year.',
-    cards: [
+    vh: 1530,
+    layout: 'read',
+    solid: true,
+    dim: 0,
+    chapter: 'Rules and regulations',
+    title: 'The rules of the sport',
+    body: 'Formula 1 is governed by two complementary sets of regulations published by the FIA: the Sporting Regulations (how the competition is run) and the Technical Regulations (how the cars must be designed and built). Together they form one of the most detailed rule books in any sport.',
+    blocks: [
       {
-        k: 'Scoring',
-        t: 'Points',
-        d: 'The top ten score 25, 18, 15, 12, 10, 8, 6, 4, 2 and 1. Sprint races use a smaller scale.',
+        h: 'Two rulebooks',
+        p: [
+          'The Sporting Regulations cover race procedures, qualifying formats, points scoring, penalties, safety car protocols, parc fermé rules, and the conduct of teams and drivers. The Technical Regulations define every aspect of the car’s design — dimensions, weight, aerodynamics, power unit, safety structures, materials and measurement procedures. Both documents are updated regularly and are enforced by FIA stewards and technical delegates at every event.',
+        ],
       },
       {
-        k: 'Race',
-        t: 'Distance',
-        d: 'At least 305 km, or 260 km at Monaco. A race lasts up to two hours, or three if it is stopped by a red flag.',
+        h: 'Scoring',
+        p: [
+          'Points are awarded to the top ten finishers: 25 for first, 18 for second, 15 for third, then 12, 10, 8, 6, 4, 2 and 1. An extra point is available for the fastest race lap provided the driver finishes in the top ten. Sprint races award fewer points. The Drivers’ and Constructors’ Championships are decided by the cumulative totals at the end of the season.',
+        ],
+        stats: [
+          { label: 'Points for a win', value: '25' },
+          { label: 'Scoring positions', value: '10' },
+        ],
       },
       {
-        k: 'Qualifying',
-        t: 'Knockout',
-        d: 'Q1 lasts 18 minutes, Q2 15 and Q3 12. The fastest driver in Q3 takes pole.',
+        h: 'Race distance',
+        p: [
+          'The standard race distance is a minimum of 305 kilometres. The exception is the Monaco Grand Prix, which is run to a minimum of 260 kilometres because of the short length of the circuit. A race may not exceed two hours of running time (extended to three hours if the race is suspended by a red flag).',
+        ],
+        stats: [
+          { label: 'Minimum distance', value: '305 km' },
+          { label: 'At Monaco', value: '260 km' },
+        ],
       },
       {
-        k: 'Tyres',
-        t: 'Two compounds',
-        d: 'Pirelli is the only supplier. In a dry race each driver must use two different dry compounds.',
+        h: 'Qualifying',
+        p: [
+          'Qualifying uses a three-part knockout format. Q1 lasts 18 minutes and eliminates the slowest drivers. Q2 lasts 15 minutes and eliminates further cars. Q3 lasts 13 minutes and determines the top-ten starting order and pole position.',
+        ],
+        stats: [
+          { label: 'Q1', value: '18 min' },
+          { label: 'Q2', value: '15 min' },
+          { label: 'Q3', value: '13 min' },
+        ],
       },
       {
-        k: 'Safety',
-        t: 'Protection',
-        d: 'The halo, front and rear crash structures, the HANS device, fire-resistant suits and constant medical monitoring.',
+        h: 'The 107% rule',
+        p: [
+          'Any driver who fails to set a time within 107 % of the fastest Q1 time may be prevented from starting unless the stewards grant permission.',
+        ],
+        stats: [{ label: 'Q1 time threshold', value: '107%' }],
       },
       {
-        k: 'Money',
-        t: 'Cost cap',
-        d: 'A budget cap limits spending on the car side, about $215 million for 2026, with a separate cap for power units.',
+        h: 'Tyres',
+        p: [
+          'Pirelli is the sole tyre supplier. Dry compounds are designated by hardness (typically C1 to C5, with softer compounds offering more grip but shorter life). Intermediate and full-wet tyres are available for wet conditions. In a dry race teams must use at least two different dry compounds, which effectively mandates at least one pit stop. Tyre allocation, usage and temperature windows are tightly regulated.',
+        ],
       },
       {
-        k: 'Power units',
-        t: 'Part limits',
-        d: 'Each driver may use only a set number of engines and electrical parts a season. Going over means grid penalties.',
+        h: 'Safety',
+        p: [
+          'Modern F1 safety standards include the titanium Halo structure above the cockpit, extensive front and side impact structures, the HANS device, multi-layer fire-resistant clothing, continuous medical monitoring, and rigorous crash testing of the survival cell. Track safety has also improved dramatically through better barriers, runoff areas and medical response.',
+        ],
       },
       {
-        k: '2026',
-        t: 'A new era',
-        d: 'No MGU-H, a stronger electric motor, 100% sustainable fuel, lighter cars and active aero in place of DRS.',
+        h: 'The cost cap',
+        p: [
+          'A cost (budget) cap limits the amount teams may spend on the chassis and related activities. In 2026 the figure stood at approximately $215 million for the car side, with a separate power-unit cost cap. The aim is to prevent unlimited spending by the richest teams and to improve competitive balance.',
+        ],
+        stats: [{ label: 'Car-side cost cap, 2026', value: '$215 million' }],
       },
       {
-        k: 'Setup',
-        t: 'Parc fermé',
-        d: "After qualifying the car's setup is locked. Major changes before the race bring penalties.",
+        h: 'Power-unit limits',
+        p: [
+          'Each driver is limited in the number of power-unit elements that may be used without penalty in a season. In 2026 the typical allocation was four internal combustion engines, four turbochargers and four exhaust systems.',
+        ],
+        stats: [
+          {
+            label: 'Engines / turbochargers / exhaust systems',
+            value: '4 each',
+          },
+        ],
       },
       {
-        k: 'Teams',
-        t: 'Working limits',
-        d: 'Working hours and curfews limit what teams may do, and radio calls between driver and pit wall are monitored.',
+        h: 'Electrical-unit allocation',
+        p: [
+          'The typical allocation also included three MGU-K units, three energy stores, three control electronics units, and six sets of ancillary components. Exceeding any of these limits results in grid-place penalties.',
+        ],
+        stats: [
+          {
+            label: 'MGU-K / energy stores / control electronics',
+            value: '3 each',
+          },
+          { label: 'Ancillary components', value: '6 sets' },
+        ],
+      },
+      {
+        h: 'The 2026 technical rules',
+        p: [
+          'The 2026 regulations introduced the “Sustainable Power Era.” Key changes included the removal of the MGU-H, a substantial increase in MGU-K power to 350 kW, and a move toward a roughly 50/50 power split between combustion and electric sources.',
+        ],
+        stats: [
+          { label: 'MGU-K output', value: '350 kW' },
+          { label: 'Power split', value: 'About 50/50' },
+        ],
+      },
+      {
+        h: 'Fuel and active aerodynamics',
+        p: [
+          'The 2026 changes also include 100 % advanced sustainable fuel, lighter and more compact cars, and active aerodynamics (movable front and rear wing elements) in place of the previous DRS system.',
+        ],
+      },
+      {
+        h: 'Operations',
+        p: [
+          'Teams operate under strict working-hour and curfew rules for personnel. Radio communications are monitored. After qualifying, parc fermé rules largely freeze the car’s mechanical and aerodynamic setup until the race. Major changes require permission and may incur penalties. All teams must follow the same safety, medical and media protocols.',
+        ],
       },
     ],
+  },
+
+  {
+    id: 'size',
+    vh: 220,
+    side: 'right',
+    chapter: 'Size and weight',
+    title: 'Overall car',
+    body: 'The 2026 regulations set maximum dimensions and minimum weight for every car.',
+    stats: [
+      { label: 'Max width', value: '1,900 mm' },
+      { label: 'Max wheelbase', value: '3,400 mm' },
+      { label: 'Max height', value: 'About 950 mm' },
+      { label: 'Typical length', value: 'About 5,500 mm' },
+    ],
+    facts: [
+      'Maximum height is measured from the reference plane.',
+      'Typical length is not a hard maximum; wheelbase and overhang limits constrain it.',
+    ],
+  },
+  {
+    id: 'weight',
+    vh: 190,
+    side: 'right',
+    cont: true,
+    chapter: 'Size and weight',
+    title: 'Minimum weight',
+    body: 'Minimum weight is measured with the car and driver, dry-weather tyres, and no fuel.',
+    stats: [{ label: 'Minimum weight', value: '768 kg' }],
+  },
+
+  {
+    id: 'wheels',
+    vh: 220,
+    side: 'left',
+    chapter: 'Wheels and tyres',
+    title: 'Wheels and tyres',
+    body: '18-inch rims are retained. Front tyres are about 25 mm narrower and rear tyres about 30 mm narrower than the previous generation. Diameter is roughly 705–710 mm.',
+    stats: [
+      { label: 'Rim diameter', value: '18 in' },
+      { label: 'Front tyre width', value: 'About 25 mm narrower' },
+      { label: 'Rear tyre width', value: 'About 30 mm narrower' },
+      { label: 'Tyre diameter', value: '705–710 mm' },
+      { label: 'Dry tyre weight', value: 'About 9–11 kg' },
+    ],
+  },
+  {
+    id: 'compounds',
+    vh: 190,
+    side: 'left',
+    cont: true,
+    chapter: 'Wheels and tyres',
+    title: 'Tyre compounds and conditions',
+    body: 'Dry compounds range from hardest C1 to softest C5. Softer compounds offer more grip but shorter life. Intermediate and full-wet tyres are also supplied.',
+    facts: [
+      'Dry tyre compounds: C1, C2, C3, C4 and C5, from hardest to softest.',
+      'Intermediate and full-wet tyres are available for wet conditions.',
+    ],
+    chips: [
+      { name: 'Soft', note: 'More grip, shorter life', color: '#d7261e' },
+      { name: 'Medium', note: 'Dry compound', color: '#f2c200' },
+      { name: 'Hard', note: 'Dry compound', color: '#f2f2f2' },
+      {
+        name: 'Intermediate',
+        note: 'Wet conditions',
+        color: '#1f9d4a',
+      },
+      { name: 'Full wet', note: 'Wet conditions', color: '#1f5fd1' },
+    ],
+  },
+  {
+    id: 'tyre-rules',
+    vh: 190,
+    side: 'left',
+    cont: true,
+    chapter: 'Wheels and tyres',
+    title: 'Tyre regulations',
+    body: 'Pirelli is the sole tyre supplier. In a dry race teams must use at least two different dry compounds, which effectively mandates at least one pit stop. Tyre allocation, usage and temperature windows are tightly regulated.',
+    facts: [
+      'Dry compounds are designated by hardness from C1 to C5.',
+      'Intermediate and full-wet tyres are available for wet conditions.',
+    ],
+  },
+
+  {
+    id: 'suspension',
+    vh: 220,
+    side: 'right',
+    chapter: 'Suspension and brakes',
+    title: 'Suspension',
+    body: 'Suspension systems are multi-link, typically pull-rod at the front and push-rod at the rear, with team-specific variations. They keep the tyre contact patch optimised while controlling ride height and the aerodynamic platform under extreme loads.',
+    facts: ['Teams may use different suspension configurations.'],
+  },
+  {
+    id: 'brakes',
+    vh: 190,
+    side: 'right',
+    cont: true,
+    chapter: 'Suspension and brakes',
+    title: 'Brakes',
+    body: 'Formula 1 cars use carbon-carbon discs and pads. Operating temperatures routinely exceed 1,000 °C.',
+    facts: [
+      'Rear brakes are brake-by-wire so friction braking can be coordinated with MGU-K energy recovery. Brake bias is adjustable from the steering wheel.',
+    ],
+  },
+
+  {
+    id: 'front-wing',
+    vh: 220,
+    side: 'left',
+    chapter: 'Aerodynamics',
+    title: 'Aerodynamics',
+    body: 'The aerodynamic package includes the front wing, floor and underbody, sidepods, engine cover, rear wing and diffuser. The floor and underbody are the primary source of downforce.',
+    stats: [{ label: 'Maximum front-wing width', value: '1,800 mm' }],
+  },
+  {
+    id: 'active-aero',
+    vh: 190,
+    side: 'left',
+    cont: true,
+    chapter: 'Aerodynamics',
+    title: 'Active aerodynamics',
+    body: 'The 2026 active aerodynamic elements are movable front and rear wing sections that change configuration between high-downforce and low-drag modes in designated zones, replacing the previous DRS system.',
+  },
+  {
+    id: 'floor',
+    vh: 190,
+    side: 'left',
+    cont: true,
+    chapter: 'Aerodynamics',
+    title: 'Floor and underbody',
+    body: 'The floor and underbody are the primary source of downforce. The diffuser is part of the aerodynamic package.',
+    facts: [
+      'Sidepods and the engine cover are also part of the aerodynamic bodywork.',
+    ],
+  },
+  {
+    id: 'rear-wing',
+    vh: 190,
+    side: 'left',
+    cont: true,
+    chapter: 'Aerodynamics',
+    title: 'Rear wing',
+    body: 'The rear wing is a key element of the aerodynamic package and can change configuration through the 2026 active-aero system.',
+    stats: [{ label: 'Maximum rear-wing width', value: '1,500 mm' }],
+  },
+  {
+    id: 'cooling',
+    vh: 190,
+    side: 'left',
+    cont: true,
+    chapter: 'Aerodynamics',
+    title: 'Cooling',
+    body: 'Cooling ducts and bodywork are carefully shaped to manage airflow for both aerodynamic performance and power-unit cooling.',
+  },
+
+  {
+    id: 'cockpit',
+    vh: 220,
+    side: 'right',
+    chapter: 'Chassis and safety',
+    title: 'Survival cell and chassis',
+    body: 'The carbon-fibre monocoque is the central safety structure, known as the survival cell, and protects the driver.',
+    facts: [
+      'The car’s structures and materials must comply with technical regulations and safety performance requirements.',
+    ],
+  },
+  {
+    id: 'halo',
+    vh: 190,
+    side: 'right',
+    cont: true,
+    chapter: 'Chassis and safety',
+    title: 'Halo and protection',
+    body: 'The titanium Halo sits above the cockpit. Front and rear impact structures absorb energy in crashes, and the survival cell undergoes rigorous crash testing.',
+    facts: [
+      'Other safety measures include the HANS device, fire-resistant clothing and continuous medical monitoring.',
+      'Track safety includes barriers, runoff areas and medical response.',
+    ],
+  },
+
+  {
+    id: 'power',
+    vh: 220,
+    side: 'left',
+    chapter: 'Power unit',
+    title: 'Power unit',
+    body: 'The internal combustion engine is a 1.6-litre turbocharged V6 with a maximum speed of 15,000 rpm and approximately 400 kW (about 540 hp).',
+    stats: [
+      { label: 'Engine', value: '1.6 L turbo V6' },
+      { label: 'Maximum revs', value: '15,000 rpm' },
+      { label: 'Engine output', value: 'About 400 kW' },
+      { label: 'Engine output', value: 'About 540 hp' },
+    ],
+  },
+  {
+    id: 'dm01',
+    vh: 190,
+    side: 'left',
+    cont: true,
+    chapter: 'Power unit',
+    title: 'The Red Bull Ford DM01',
+    body: 'Mercedes, Ferrari, Red Bull Ford, Honda and Audi supply power units, all of which must conform to the same regulations. The RB22 uses the Red Bull Ford DM01.',
+    facts: ['The Red Bull RB22 uses the Red Bull Ford DM01 power unit.'],
+  },
+  {
+    id: 'mgu-k',
+    vh: 190,
+    side: 'left',
+    cont: true,
+    chapter: 'Power unit',
+    title: 'Electric power and energy',
+    body: 'The MGU-K produces up to 350 kW. Combined peak output exceeds 1,000 hp when the electric system is fully deploying.',
+    stats: [
+      { label: 'MGU-K output', value: '350 kW' },
+      { label: 'Combined peak output', value: 'Over 1,000 hp' },
+      { label: 'Energy recovered per lap', value: '8.5–9 MJ' },
+      { label: 'Battery usable delta state of charge', value: '4 MJ' },
+    ],
+    facts: [
+      'Fuel is 100% advanced sustainable fuel; energy flow is limited rather than pure mass flow.',
+    ],
+  },
+  {
+    id: 'gearbox',
+    vh: 190,
+    side: 'left',
+    cont: true,
+    chapter: 'Power unit',
+    title: 'Gearbox',
+    body: 'The gearbox is an 8-speed seamless-shift sequential unit with reverse.',
+  },
+
+  {
+    id: 'steering',
+    vh: 3600,
+    layout: 'wheel',
+    solid: true,
+    dim: 0,
+    chapter: 'Steering wheel',
+    title: 'A control centre in carbon fibre',
+    body: 'The removable steering wheel has an LCD display, LED shift lights, rotary dials and numerous buttons. Exact layouts vary by team and driver. The Mercedes wheels of that era feature clearly labelled rotaries for strategy, differential and hybrid settings, with high-use buttons positioned for thumb operation.',
+    stops: wheelStops,
   },
 
   {
     id: 'teams',
-    vh: 440,
-    side: 'left',
-    title: 'Eleven teams, twenty-two drivers',
-    body: "The 2026 grid has two new manufacturer entries: Audi, which took over Sauber, and Cadillac as a brand-new team. Kimi Antonelli of Mercedes won the drivers' title.",
-    cards: [
-      {
-        k: 'Mercedes power',
-        t: 'Mercedes',
-        d: 'Kimi Antonelli and George Russell.',
-      },
-      {
-        k: 'Ferrari power',
-        t: 'Ferrari',
-        d: 'Charles Leclerc and Lewis Hamilton.',
-      },
-      {
-        k: 'Mercedes power',
-        t: 'McLaren',
-        d: 'Lando Norris and Oscar Piastri.',
-      },
-      {
-        k: 'Red Bull Ford',
-        t: 'Red Bull Racing',
-        d: 'Max Verstappen and Isack Hadjar.',
-      },
-      {
-        k: 'Red Bull Ford',
-        t: 'Racing Bulls',
-        d: 'Liam Lawson and Arvid Lindblad.',
-      },
-      {
-        k: 'Honda power',
-        t: 'Aston Martin',
-        d: 'Fernando Alonso and Lance Stroll.',
-      },
-      {
-        k: 'Mercedes power',
-        t: 'Alpine',
-        d: 'Pierre Gasly and Franco Colapinto.',
-      },
-      {
-        k: 'Mercedes power',
-        t: 'Williams',
-        d: 'Carlos Sainz and Alexander Albon.',
-      },
-      { k: 'Ferrari power', t: 'Haas', d: 'Oliver Bearman and Esteban Ocon.' },
-      {
-        k: 'Audi power',
-        t: 'Audi',
-        d: 'Nico Hülkenberg and Gabriel Bortoleto.',
-      },
-      {
-        k: 'Ferrari power',
-        t: 'Cadillac',
-        d: 'Sergio Pérez and Valtteri Bottas.',
-      },
-    ],
+    vh: 570,
+    layout: 'teams',
+    solid: true,
+    dim: 0,
+    chapter: '2026 grid',
+    title: '2026 teams and drivers',
+    body: 'Select a team to open it.',
+  },
+
+  {
+    id: 'tracks',
+    vh: 2820,
+    layout: 'tracks',
+    solid: true,
+    dim: 0,
+    transition: 'rl',
+    chapter: 'Circuits',
+    title: 'The circuits',
+    body: 'A season crosses five continents, from permanent circuits to temporary street tracks.',
+    tracks: circuits,
   },
 
   {
     id: 'weekend',
-    vh: 340,
-    side: 'right',
+    vh: 1410,
+    layout: 'timeline',
+    tall: true,
+    solid: true,
+    dim: 0,
+    chapter: 'Race weekend',
     title: 'How a race weekend runs',
-    body: 'Most weekends run over three days. Teams use Friday and Saturday to set up the car, and everything is decided on Sunday.',
-    cards: [
+    body: 'A standard race weekend runs Friday to Sunday. After qualifying, parc fermé rules restrict major changes to the car until the race. Pit stops, tyre strategy, energy management and safety-car periods all form part of the tactical battle.',
+    events: [
       {
         k: 'Friday',
         t: 'Practice',
-        d: 'Free Practice 1 and 2, about 60 minutes each, for setup, tyre behaviour and race simulations.',
+        d: 'Free Practice 1 and Free Practice 2, each approximately 60 minutes. Teams focus on setup, aerodynamic correlation, tyre evaluation and long-run pace.',
       },
       {
         k: 'Saturday',
         t: 'Qualifying',
-        d: 'Free Practice 3 for last adjustments, then three knockout sessions set the starting grid.',
+        d: 'Free Practice 3 is followed by Qualifying: Q1 lasts 18 minutes, Q2 lasts 15 minutes and Q3 lasts 13 minutes.',
       },
       {
         k: 'Sunday',
         t: 'The Grand Prix',
-        d: "The drivers' parade, the formation lap, a standing start and the race.",
+        d: 'The drivers’ parade, formation lap and standing start lead into a Grand Prix of approximately 305 km, or 260 km at Monaco.',
       },
       {
         k: 'Sprint weekends',
         t: 'Compressed',
-        d: "One practice session and sprint qualifying, then a short sprint race that awards points and qualifying for Sunday's race.",
-      },
-    ],
-  },
-
-  {
-    id: 'calendar',
-    vh: 320,
-    side: 'left',
-    title: 'A season across five continents',
-    body: 'A season runs from March to December on a rotating but largely stable set of venues. Each track asks for a different setup: fast sweeps, tight street sections, elevation changes or heavy braking zones.',
-    cards: [
-      {
-        k: 'Asia and Oceania',
-        t: 'Pacific',
-        d: 'Albert Park · Shanghai · Suzuka · Marina Bay',
-      },
-      {
-        k: 'Middle East and Caucasus',
-        t: 'East',
-        d: 'Baku · Lusail · Yas Marina',
-      },
-      {
-        k: 'Europe',
-        t: 'Europe',
-        d: 'Monaco · Barcelona-Catalunya · Madrid · Red Bull Ring · Silverstone · Spa-Francorchamps · Hungaroring · Zandvoort · Monza',
-      },
-      {
-        k: 'The Americas',
-        t: 'Americas',
-        d: 'Miami · Circuit Gilles Villeneuve · Circuit of the Americas · Mexico City · Interlagos · Las Vegas Strip',
-      },
-    ],
-  },
-
-  {
-    id: 'history',
-    vh: 360,
-    side: 'right',
-    title: 'From Farina to Antonelli',
-    body: 'The world championship began in 1950 and has grown from front-engined cars on thin tyres to hybrid, high-downforce machines.',
-    cards: [
-      {
-        k: '1950',
-        t: 'First champion',
-        d: "Giuseppe Farina won the first Drivers' Championship.",
-      },
-      {
-        k: 'Seven titles',
-        t: 'Schumacher and Hamilton',
-        d: 'Michael Schumacher and Lewis Hamilton won seven each. Juan Manuel Fangio won five.',
-      },
-      {
-        k: 'Four titles',
-        t: 'Prost, Vettel, Verstappen',
-        d: 'Alain Prost, Sebastian Vettel and Max Verstappen have four each.',
-      },
-      {
-        k: 'Recent champions',
-        t: '2021 to 2026',
-        d: 'Max Verstappen from 2021 to 2024, Lando Norris in 2025 and Kimi Antonelli in 2026, the youngest champion ever at 20.',
-      },
-      {
-        k: 'Constructors',
-        t: 'Ferrari',
-        d: "Ferrari holds the record for constructors' titles. McLaren, Mercedes, Williams, Red Bull and Lotus have also had their eras.",
-      },
-      {
-        k: 'Eras',
-        t: 'Change and safety',
-        d: 'Turbo cars, ground effect and hybrid power units came and went. Safety improved after tragic accidents.',
+        d: 'Sprint weekends have one practice session, Sprint Qualifying and a short Sprint race awarding points on Saturday, followed by the main Grand Prix on Sunday.',
       },
     ],
   },
 
   {
     id: 'end',
-    vh: 280,
+    vh: 250,
+    layout: 'footer',
     side: 'left',
-    title: 'Now turn it yourself',
-    body: 'Click the car, then drag to rotate and scroll to zoom. Press Esc or the X to come back.',
+    chapter: 'Apex',
+    title: 'Apex',
+    body: 'Learn Formula 1 through the 2026 Red Bull RB22.',
   },
 ];
-export const credit = 'PASTE THE CREDIT LINE FROM SKETCHFAB HERE';
+
+export const credit = '';

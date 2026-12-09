@@ -1,12 +1,12 @@
-import Story from './ui/Story.jsx'
-import ScrollProgress from './ui/ScrollProgress.jsx'
-import Scene from './scene/Scene.jsx'
-import CloseButton from './ui/CloseButton.jsx'
-import Loader from './ui/Loader.jsx'
-import { useScrollStory } from './scroll/useScrollStory.js'
+import Story from './ui/Story.jsx';
+import ScrollProgress from './ui/ScrollProgress.jsx';
+import Scene from './scene/Scene.jsx';
+import CloseButton from './ui/CloseButton.jsx';
+import Loader from './ui/Loader.jsx';
+import { useScrollStory } from './scroll/useScrollStory.js';
 
 function App() {
-  useScrollStory()
+  const teamsScrollControl = useScrollStory();
 
   return (
     <main className="min-h-screen text-white">
@@ -14,13 +14,13 @@ function App() {
         <Scene />
       </div>
       <div className="pointer-events-none relative z-10">
-        <Story />
+        <Story teamsScrollControl={teamsScrollControl} />
       </div>
       <ScrollProgress />
       <CloseButton />
       <Loader />
     </main>
-  )
+  );
 }
 
-export default App
+export default App;
