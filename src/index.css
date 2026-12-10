@@ -627,6 +627,99 @@ html::-webkit-scrollbar {
   height: 1px;
   background: #fff;
 }
+.ap-carpick {
+  position: fixed;
+  inset: 0;
+  z-index: 51;
+  pointer-events: none;
+}
+.ap-carpick-trigger {
+  position: fixed;
+  top: max(env(safe-area-inset-top, 0px), var(--gutter, 4vw));
+  left: var(--gutter, 4vw);
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  border-radius: 50%;
+  background: rgba(8, 9, 10, 0.78);
+  color: #fff;
+  cursor: pointer;
+  pointer-events: auto;
+}
+.ap-carpick-trigger:hover,
+.ap-carpick-trigger:active,
+.ap-carpick-trigger:focus-visible {
+  background: var(--accent-red);
+  color: var(--on-red);
+}
+.ap-carpick-trigger:focus-visible {
+  outline: 1px solid #fff;
+  outline-offset: 2px;
+}
+.ap-carpick-panel {
+  position: fixed;
+  top: calc(max(env(safe-area-inset-top, 0px), var(--gutter, 4vw)) + 56px);
+  left: var(--gutter, 4vw);
+  width: min(28rem, calc(100vw - 2 * var(--gutter, 4vw)));
+  max-height: calc(100dvh - max(env(safe-area-inset-top, 0px), var(--gutter, 4vw)) - 68px);
+  box-sizing: border-box;
+  padding: 10px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  background: rgba(8, 9, 10, 0.78);
+  backdrop-filter: blur(12px);
+  pointer-events: auto;
+}
+.ap-carpick-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+.ap-carpick-option {
+  min-width: 44px;
+  min-height: 44px;
+  display: grid;
+  grid-template-rows: 52px auto;
+  place-items: center;
+  gap: 4px;
+  box-sizing: border-box;
+  padding: 6px 4px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: #fff;
+  cursor: pointer;
+}
+.ap-carpick-option:hover,
+.ap-carpick-option:active {
+  border-color: var(--accent-red);
+}
+.ap-carpick-option:focus-visible {
+  outline: 1px solid #fff;
+  outline-offset: 2px;
+}
+.ap-carpick-option.is-selected {
+  border-color: var(--accent-red);
+}
+.ap-carpick-logo-box {
+  width: 100%;
+  height: 52px;
+  display: grid;
+  place-items: center;
+}
+.ap-carpick-logo-box img {
+  width: 100%;
+  height: 44px;
+  object-fit: contain;
+  filter: brightness(0) invert(1);
+}
+.ap-carpick-name {
+  font: 400 9px/1.2 'IBM Plex Mono', monospace;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
 .ap-wh-explore-close::before {
   transform: rotate(45deg);
 }
@@ -761,7 +854,9 @@ html::-webkit-scrollbar {
     bottom: auto;
     margin-block: 0;
     height: auto;
-    max-height: calc(100dvh - max(env(safe-area-inset-top, 0px), var(--gutter, 4vw)) - 28px);
+    max-height: calc(
+      100dvh - max(env(safe-area-inset-top, 0px), var(--gutter, 4vw)) - 28px
+    );
     transform: none;
     translate: none;
     overflow: visible;
@@ -1285,12 +1380,16 @@ html::-webkit-scrollbar {
 }
 .ap-team-stat-value {
   color: #fff;
-  font: 500 clamp(1.15rem, 2vw, 2rem) / 1.1 'IBM Plex Mono', monospace;
+  font:
+    500 clamp(1.15rem, 2vw, 2rem) / 1.1 'IBM Plex Mono',
+    monospace;
   overflow-wrap: anywhere;
 }
 .ap-team-stat-label {
   color: #a8a8a8;
-  font: 400 10px/1.3 'IBM Plex Mono', monospace;
+  font:
+    400 10px/1.3 'IBM Plex Mono',
+    monospace;
   text-transform: uppercase;
 }
 .ap-team-driver-mark {
@@ -1440,12 +1539,16 @@ html::-webkit-scrollbar {
 }
 .ap-team-detail .ap-team-car-info-label {
   color: #a8a8a8;
-  font: 400 10px/1.3 'IBM Plex Mono', monospace;
+  font:
+    400 10px/1.3 'IBM Plex Mono',
+    monospace;
   text-transform: uppercase;
 }
 .ap-team-detail .ap-team-car-info-value {
   color: #fff;
-  font: 500 clamp(0.9rem, 1.4vw, 1.25rem) / 1.2 'IBM Plex Mono', monospace;
+  font:
+    500 clamp(0.9rem, 1.4vw, 1.25rem) / 1.2 'IBM Plex Mono',
+    monospace;
   overflow-wrap: anywhere;
 }
 .ap-team-driver-list {
@@ -1584,7 +1687,9 @@ html::-webkit-scrollbar {
 .ap-team-detail .ap-team-driver-stats dt {
   min-width: 0;
   color: #a8a8a8;
-  font: 400 10px/1.3 'IBM Plex Mono', monospace;
+  font:
+    400 10px/1.3 'IBM Plex Mono',
+    monospace;
   text-transform: uppercase;
   overflow-wrap: anywhere;
 }
@@ -1592,7 +1697,9 @@ html::-webkit-scrollbar {
   min-width: 0;
   margin: 0;
   color: var(--tc);
-  font: 600 12px/1.2 'IBM Plex Mono', monospace;
+  font:
+    600 12px/1.2 'IBM Plex Mono',
+    monospace;
   font-variant-numeric: tabular-nums;
   text-align: right;
   overflow-wrap: anywhere;
@@ -1600,7 +1707,9 @@ html::-webkit-scrollbar {
 .ap-team-detail .ap-team-driver-note {
   margin: 4px 0 0;
   color: #cfcfcf;
-  font: 400 11px/1.35 'IBM Plex Mono', monospace;
+  font:
+    400 11px/1.35 'IBM Plex Mono',
+    monospace;
 }
 .ap-team-close {
   position: absolute;
@@ -2413,6 +2522,12 @@ html::-webkit-scrollbar {
   outline-offset: -2px;
 }
 @media (max-width: 767px) {
+  .ap-carpick-panel {
+    width: calc(100vw - 2 * var(--gutter, 4vw));
+  }
+  .ap-carpick-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
   .ap-modal-backdrop {
     padding-top: 6vh;
   }

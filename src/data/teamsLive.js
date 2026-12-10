@@ -16,7 +16,10 @@ const TEAM_CONSTRUCTOR_IDS = {
 };
 
 function stripDiacritics(value) {
-  return value.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase();
+  return value
+    .normalize('NFD')
+    .replace(/\p{Diacritic}/gu, '')
+    .toLowerCase();
 }
 
 function latestList(lists, listKey) {
@@ -81,15 +84,17 @@ function matchDriver(staticDriver) {
   const staticParts = staticName.split(/\s+/).filter(Boolean);
   const familyName = staticParts.at(-1);
 
-  const familyMatches = snapshotDrivers.filter((snapshotDriver) =>
-    stripDiacritics(snapshotDriver.familyName) === familyName,
+  const familyMatches = snapshotDrivers.filter(
+    (snapshotDriver) =>
+      stripDiacritics(snapshotDriver.familyName) === familyName,
   );
 
   if (familyMatches.length === 1) return familyMatches[0].driverId;
   if (familyMatches.length > 1) {
     const initial = staticParts[0]?.[0];
-    const initialMatch = familyMatches.find((snapshotDriver) =>
-      stripDiacritics(snapshotDriver.givenName)[0] === initial,
+    const initialMatch = familyMatches.find(
+      (snapshotDriver) =>
+        stripDiacritics(snapshotDriver.givenName)[0] === initial,
     );
     return initialMatch?.driverId;
   }
@@ -136,7 +141,9 @@ export const teams = baseTeams.map((team) => {
 
   const drivers = team.drivers.map((baseDriver) => {
     const driverId = matchDriver(baseDriver);
-    const standingEntry = driverId ? driverStandingById.get(driverId) : undefined;
+    const standingEntry = driverId
+      ? driverStandingById.get(driverId)
+      : undefined;
     const standingDriver = standingEntry?.Driver;
     const driverRows = driverId
       ? resultRows.filter((row) => row.Driver?.driverId === driverId)

@@ -17,9 +17,7 @@ function relativeLuminance(color) {
       ? channel / 12.92
       : ((channel + 0.055) / 1.055) ** 2.4;
   });
-  return (
-    channels[0] * 0.2126 + channels[1] * 0.7152 + channels[2] * 0.0722
-  );
+  return channels[0] * 0.2126 + channels[1] * 0.7152 + channels[2] * 0.0722;
 }
 
 function teamTextColor(color) {
@@ -59,35 +57,79 @@ function Driver({ driver, teamLogo }) {
       <dl className="ap-team-driver-stats" data-fade>
         <div>
           <dt>Points</dt>
-          <dd>{driver.points === undefined || driver.points === null || driver.points === 'TBA' ? 'TBA' : driver.points}</dd>
+          <dd>
+            {driver.points === undefined ||
+            driver.points === null ||
+            driver.points === 'TBA'
+              ? 'TBA'
+              : driver.points}
+          </dd>
         </div>
         <div>
           <dt>Wins</dt>
-          <dd>{driver.wins === undefined || driver.wins === null || driver.wins === 'TBA' ? 'TBA' : driver.wins}</dd>
+          <dd>
+            {driver.wins === undefined ||
+            driver.wins === null ||
+            driver.wins === 'TBA'
+              ? 'TBA'
+              : driver.wins}
+          </dd>
         </div>
         <div>
           <dt>Podiums</dt>
-          <dd>{driver.podiums === undefined || driver.podiums === null || driver.podiums === 'TBA' ? 'TBA' : driver.podiums}</dd>
+          <dd>
+            {driver.podiums === undefined ||
+            driver.podiums === null ||
+            driver.podiums === 'TBA'
+              ? 'TBA'
+              : driver.podiums}
+          </dd>
         </div>
         <div>
           <dt>Poles</dt>
-          <dd>{driver.poles === undefined || driver.poles === null || driver.poles === 'TBA' ? 'TBA' : driver.poles}</dd>
+          <dd>
+            {driver.poles === undefined ||
+            driver.poles === null ||
+            driver.poles === 'TBA'
+              ? 'TBA'
+              : driver.poles}
+          </dd>
         </div>
         <div>
           <dt>Fastest laps</dt>
-          <dd>{driver.fastestLaps === undefined || driver.fastestLaps === null || driver.fastestLaps === 'TBA' ? 'TBA' : driver.fastestLaps}</dd>
+          <dd>
+            {driver.fastestLaps === undefined ||
+            driver.fastestLaps === null ||
+            driver.fastestLaps === 'TBA'
+              ? 'TBA'
+              : driver.fastestLaps}
+          </dd>
         </div>
         <div>
           <dt>Best finish</dt>
-          <dd>{driver.bestFinish === undefined || driver.bestFinish === null || driver.bestFinish === 'TBA' ? 'TBA' : driver.bestFinish}</dd>
+          <dd>
+            {driver.bestFinish === undefined ||
+            driver.bestFinish === null ||
+            driver.bestFinish === 'TBA'
+              ? 'TBA'
+              : driver.bestFinish}
+          </dd>
         </div>
         <div>
           <dt>Nationality</dt>
-          <dd>{driver.nationality === undefined || driver.nationality === null || driver.nationality === 'TBA' ? 'TBA' : driver.nationality}</dd>
+          <dd>
+            {driver.nationality === undefined ||
+            driver.nationality === null ||
+            driver.nationality === 'TBA'
+              ? 'TBA'
+              : driver.nationality}
+          </dd>
         </div>
       </dl>
       {driver.note && (
-        <p className="ap-team-driver-note" data-fade>{driver.note}</p>
+        <p className="ap-team-driver-note" data-fade>
+          {driver.note}
+        </p>
       )}
     </li>
   );
@@ -108,7 +150,10 @@ function TeamDetail({ team, panelRef, closeRef, onClose }) {
     ? Math.max(...driverPoints)
     : 'TBA';
   const stats = [
-    { label: 'Constructors’ position', value: team.standing?.position ?? 'TBA' },
+    {
+      label: 'Constructors’ position',
+      value: team.standing?.position ?? 'TBA',
+    },
     { label: 'Points', value: team.standing?.points ?? 'TBA' },
     { label: 'Race wins', value: team.standing?.wins ?? 'TBA' },
     { label: 'Top driver points', value: topDriverPoints },

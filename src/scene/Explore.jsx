@@ -66,7 +66,8 @@ export function enterWheelExplore() {
   wheelControls.update();
   document.documentElement.style.overflow = 'hidden';
   document.body.style.cursor = 'grab';
-  if (wheelControls?.domElement) wheelControls.domElement.style.touchAction = 'none';
+  if (wheelControls?.domElement)
+    wheelControls.domElement.style.touchAction = 'none';
   document.querySelectorAll('.ap-wh-stop').forEach((panel) => {
     gsap.to(panel, { autoAlpha: 0, duration: 0.15 });
   });
@@ -86,7 +87,8 @@ export function enterWheelExplore() {
 export function leaveWheelExplore() {
   if (state.mode !== 'wheel-explore') return;
   wheelControls.enabled = false;
-  if (wheelControls?.domElement) wheelControls.domElement.style.touchAction = 'pan-y';
+  if (wheelControls?.domElement)
+    wheelControls.domElement.style.touchAction = 'pan-y';
   wheelExploreClose?.remove();
   wheelExploreHint?.remove();
   wheelExploreClose = null;
@@ -155,7 +157,8 @@ export function WheelExploreControls() {
   useEffect(() => {
     wheelControls = controlsRef.current;
     wheelCamera = activeCamera;
-    if (wheelControls?.domElement) wheelControls.domElement.style.touchAction = 'pan-y';
+    if (wheelControls?.domElement)
+      wheelControls.domElement.style.touchAction = 'pan-y';
     return () => {
       wheelPoseTween?.kill();
       wheelExploreClose?.remove();

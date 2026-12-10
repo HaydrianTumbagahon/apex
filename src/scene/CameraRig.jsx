@@ -57,15 +57,12 @@ function wheelCameraPose(camera, aspect, size) {
   const mobile = size.width < 767;
   const offsetX = mobile ? 0 : pose.offsetX;
   const isWheelExplore =
-    state.mode === 'wheel-explore' ||
-    state.mode === 'wheel-explore-returning';
+    state.mode === 'wheel-explore' || state.mode === 'wheel-explore-returning';
   const mobileShiftY =
     mobile && !isWheelExplore
       ? WHEEL_MOBILE_SHIFT_Y * Math.max(0, Math.min(1, state.wheelIn))
       : 0;
-  const offsetY = mobile
-    ? 0.18 + mobileShiftY
-    : (pose.offsetY ?? 0);
+  const offsetY = mobile ? 0.18 + mobileShiftY : (pose.offsetY ?? 0);
   if (mobile) {
     camera.setViewOffset(
       size.width,

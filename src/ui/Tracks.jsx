@@ -22,7 +22,10 @@ function CircuitDetail({ circuit, panelRef, closeRef, onClose }) {
     ['Winner', circuit.winner],
     ['Pole', circuit.pole],
     ['Fastest lap', circuit.fastestLap],
-  ].filter(([, value]) => value !== undefined && value !== null && value !== '' && value !== 'TBA');
+  ].filter(
+    ([, value]) =>
+      value !== undefined && value !== null && value !== '' && value !== 'TBA',
+  );
 
   return (
     <div className="ap-trk-overlay" onClick={onClose}>

@@ -29,7 +29,7 @@ function Hero({ item, scrollControl, mode }) {
         data-intro
         style={{ opacity: 0 }}
         onClick={() => {
-          if (mode === 'scroll') scrollControl.scrollToSection('what-is-f1');
+          if (mode === 'scroll') scrollControl.scrollWholePage();
         }}
       >
         <svg

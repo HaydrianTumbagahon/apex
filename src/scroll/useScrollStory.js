@@ -61,6 +61,7 @@ export function useScrollStory() {
     goToTrack: () => {},
     scrollToSection: () => {},
     scrollToTop: () => {},
+    scrollWholePage: () => {},
   });
 
   useLayoutEffect(() => {
@@ -164,7 +165,7 @@ export function useScrollStory() {
       cooldownUntil = performance.now() + COOLDOWN;
     };
 
-    const scrollToY = (scrollY) => {
+    const scrollToY = (scrollY, duration = 2) => {
       const token = ++sectionNavigationToken;
       sectionNavigation = true;
       if (sectionNavigationTimer) window.clearTimeout(sectionNavigationTimer);
@@ -173,7 +174,7 @@ export function useScrollStory() {
         3500,
       );
       lenis.scrollTo(scrollY, {
-        duration: reduce ? 0 : 2,
+        duration: reduce ? 0 : duration,
         easing: easeInOut,
         force: true,
         immediate: reduce,
@@ -194,6 +195,13 @@ export function useScrollStory() {
 
     teamsScrollControl.current.scrollToSection = scrollToSection;
     teamsScrollControl.current.scrollToTop = () => scrollToY(0);
+    teamsScrollControl.current.scrollWholePage = () => {
+      const maxScroll =
+        document.documentElement.scrollHeight - window.innerHeight;
+      const distance = Math.max(0, maxScroll - lenis.scroll);
+      const duration = Math.min(90, Math.max(12, distance / 500));
+      scrollToY(maxScroll, duration);
+    };
 
     const scheduleRearm = () => {
       if (rearmTimer) window.clearTimeout(rearmTimer);
@@ -768,6 +776,7 @@ export function useScrollStory() {
       teamsScrollControl.current.goToTrack = () => {};
       teamsScrollControl.current.scrollToSection = () => {};
       teamsScrollControl.current.scrollToTop = () => {};
+      teamsScrollControl.current.scrollWholePage = () => {};
     };
   }, []);
   return teamsScrollControl.current;

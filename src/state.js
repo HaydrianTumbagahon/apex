@@ -15,6 +15,7 @@ if (!store.state) {
   store.state = {
     lightLevel: 0,
     measure: 0,
+    carModelId: 'red-bull-racing',
     carDrive: 0,
     wheelIn: 0,
     wheelActive: 0,
@@ -53,6 +54,10 @@ if (!store.state) {
       store.state.mode = mode;
       store.subscribers.forEach((subscriber) => subscriber());
     },
+    setCarModelId(id) {
+      store.state.carModelId = id;
+      store.subscribers.forEach((subscriber) => subscriber());
+    },
   };
 }
 
@@ -68,5 +73,13 @@ export function useMode() {
     subscribe,
     () => state.mode,
     () => state.mode,
+  );
+}
+
+export function useCarModelId() {
+  return useSyncExternalStore(
+    subscribe,
+    () => state.carModelId,
+    () => state.carModelId,
   );
 }

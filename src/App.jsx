@@ -2,6 +2,7 @@ import Story from './ui/Story.jsx';
 import ScrollProgress from './ui/ScrollProgress.jsx';
 import Scene from './scene/Scene.jsx';
 import CloseButton from './ui/CloseButton.jsx';
+import CarPicker from './ui/CarPicker.jsx';
 import Loader from './ui/Loader.jsx';
 import { useScrollStory } from './scroll/useScrollStory.js';
 
@@ -18,6 +19,7 @@ function App() {
       </div>
       <ScrollProgress />
       <CloseButton />
+      <CarPicker />
       <Loader />
     </main>
   );

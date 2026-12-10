@@ -92,7 +92,9 @@ async function fetchArray(endpoint, tableName, arrayName, label) {
   const values = table?.[arrayName];
 
   if (!Array.isArray(values) || values.length === 0) {
-    console.error(`Empty table: ${label} (${endpoint}) returned no ${arrayName}.`);
+    console.error(
+      `Empty table: ${label} (${endpoint}) returned no ${arrayName}.`,
+    );
     process.exitCode = 1;
     return null;
   }
@@ -167,7 +169,9 @@ async function main() {
   for (const race of schedule) {
     const round = race.round;
     if (round === undefined || round === null || round === '') {
-      console.error(`Empty table: schedule entry is missing round for race ${race.raceName ?? '(unnamed)'}.`);
+      console.error(
+        `Empty table: schedule entry is missing round for race ${race.raceName ?? '(unnamed)'}.`,
+      );
       process.exitCode = 1;
       return;
     }
@@ -183,7 +187,9 @@ async function main() {
     const raceEntry = raceResults[0];
     const raceResultRows = raceEntry?.Results;
     if (!Array.isArray(raceResultRows) || raceResultRows.length === 0) {
-      console.error(`Empty table: results (${BASE_URL}/${season}/${round}/results.json) returned no Results.`);
+      console.error(
+        `Empty table: results (${BASE_URL}/${season}/${round}/results.json) returned no Results.`,
+      );
       process.exitCode = 1;
       return;
     }
@@ -213,7 +219,10 @@ async function main() {
   const targetPath = path.join(targetDirectory, `f1-${season}.json`);
   await mkdir(targetDirectory, { recursive: true });
 
-  const tempPath = path.join(targetDirectory, `.${path.basename(targetPath)}.${randomUUID()}.tmp`);
+  const tempPath = path.join(
+    targetDirectory,
+    `.${path.basename(targetPath)}.${randomUUID()}.tmp`,
+  );
   try {
     await writeFile(tempPath, `${JSON.stringify(snapshot, null, 2)}\n`, 'utf8');
     await rename(tempPath, targetPath);
@@ -227,7 +236,9 @@ async function main() {
   const fileStats = await stat(targetPath);
   console.log(`File: ${targetPath}`);
   console.log(`Size: ${fileStats.size} bytes`);
-  console.log(`Counts: races=${schedule.length}, constructors=${constructors.length}, drivers=${drivers.length}, circuits=${circuits.length}, results rounds=${results.length}`);
+  console.log(
+    `Counts: races=${schedule.length}, constructors=${constructors.length}, drivers=${drivers.length}, circuits=${circuits.length}, results rounds=${results.length}`,
+  );
 
   printIdTable(
     'ID TABLE - constructors (constructorId, name)',
@@ -255,7 +266,9 @@ async function main() {
     })),
   );
 
-  console.log(`\nConstructorStandings first: ${compact(constructorStandings[0] ?? null)}`);
+  console.log(
+    `\nConstructorStandings first: ${compact(constructorStandings[0] ?? null)}`,
+  );
   console.log(`DriverStandings first: ${compact(driverStandings[0] ?? null)}`);
   console.log(`Schedule first: ${compact(schedule[0] ?? null)}`);
   console.log(`One results row: ${compact(results[0]?.results?.[0] ?? null)}`);
