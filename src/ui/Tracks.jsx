@@ -17,7 +17,12 @@ function CircuitDetail({ circuit, panelRef, closeRef, onClose }) {
     ['Turns', circuit.turns],
     ['First Grand Prix', circuit.firstGP],
     ['Lap record', circuit.lapRecord],
-  ];
+    ['Round', circuit.round],
+    ['Date', circuit.date],
+    ['Winner', circuit.winner],
+    ['Pole', circuit.pole],
+    ['Fastest lap', circuit.fastestLap],
+  ].filter(([, value]) => value !== undefined && value !== null && value !== '' && value !== 'TBA');
 
   return (
     <div className="ap-trk-overlay" onClick={onClose}>
@@ -58,17 +63,26 @@ function CircuitDetail({ circuit, panelRef, closeRef, onClose }) {
               <p className="ap-trk-location" data-fade>
                 {circuit.location}
               </p>
-              <p className="ap-trk-description" data-fade>
-                {circuit.description}
-              </p>
-              <dl className="ap-trk-fields">
-                {details.map(([label, value]) => (
-                  <div key={label} data-fade>
-                    <dt>{label}</dt>
-                    <dd>{value}</dd>
-                  </div>
-                ))}
-              </dl>
+              {circuit.description && circuit.description !== 'TBA' && (
+                <p className="ap-trk-description" data-fade>
+                  {circuit.description}
+                </p>
+              )}
+              {circuit.calendarNote && (
+                <p className="ap-trk-description" data-fade>
+                  {circuit.calendarNote}
+                </p>
+              )}
+              {details.length > 0 && (
+                <dl className="ap-trk-fields">
+                  {details.map(([label, value]) => (
+                    <div key={label} data-fade>
+                      <dt>{label}</dt>
+                      <dd>{value}</dd>
+                    </div>
+                  ))}
+                </dl>
+              )}
             </div>
           </div>
         </div>

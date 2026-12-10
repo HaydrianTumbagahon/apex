@@ -33,6 +33,7 @@ import {
 } from './choreo';
 
 gsap.registerPlugin(ScrollTrigger);
+ScrollTrigger.config({ ignoreMobileResize: true });
 
 const STEP_DURATION = 0.9;
 const COOLDOWN = 150;
@@ -254,6 +255,7 @@ export function useScrollStory() {
     };
 
     const onWheel = (event) => {
+      if (state.mode !== 'scroll') return;
       if (
         event.target instanceof Element &&
         event.target.closest('.ap-trk-detail')
@@ -263,7 +265,6 @@ export function useScrollStory() {
         preventLenisEvent(event);
         return;
       }
-      if (state.mode !== 'scroll') return;
       const now = performance.now();
       if (moving) {
         lastWheelAt = now;
@@ -302,14 +303,17 @@ export function useScrollStory() {
     };
 
     const onKeyDown = (event) => {
+      if (state.mode !== 'scroll') return;
       if (
         event.target instanceof Element &&
         event.target.closest('.ap-trk-detail')
       )
         return;
       if (sectionNavigation) {
-        event.preventDefault();
-        event.stopPropagation();
+        if (zoneAt(lenis.scroll)?.id === 'tracks') {
+          event.preventDefault();
+          event.stopPropagation();
+        }
         return;
       }
       if (state.mode !== 'scroll') return;
@@ -364,6 +368,7 @@ export function useScrollStory() {
     };
 
     const onTouchStart = (event) => {
+      if (state.mode !== 'scroll') return;
       if (
         event.target instanceof Element &&
         event.target.closest('.ap-trk-detail')
@@ -373,7 +378,7 @@ export function useScrollStory() {
       }
       if (sectionNavigation) {
         activeTouch = null;
-        preventLenisEvent(event);
+        if (zoneAt(lenis.scroll)?.id === 'tracks') preventLenisEvent(event);
         return;
       }
       if (state.mode !== 'scroll') {
@@ -407,8 +412,9 @@ export function useScrollStory() {
     };
 
     const onTouchMove = (event) => {
+      if (state.mode !== 'scroll') return;
       if (sectionNavigation) {
-        preventLenisEvent(event);
+        if (zoneAt(lenis.scroll)?.id === 'tracks') preventLenisEvent(event);
         return;
       }
       if (moving) {
@@ -445,9 +451,10 @@ export function useScrollStory() {
     };
 
     const onTouchEnd = (event) => {
+      if (state.mode !== 'scroll') return;
       if (sectionNavigation) {
         activeTouch = null;
-        preventLenisEvent(event);
+        if (zoneAt(lenis.scroll)?.id === 'tracks') preventLenisEvent(event);
         return;
       }
       if (!activeTouch) {
@@ -491,6 +498,7 @@ export function useScrollStory() {
     };
 
     const onTouchCancel = (event) => {
+      if (state.mode !== 'scroll') return;
       activeTouch = null;
       if (moving) preventLenisEvent(event);
     };

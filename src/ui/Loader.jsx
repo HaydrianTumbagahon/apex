@@ -47,6 +47,18 @@ function Loader() {
       return undefined
     }
 
+    let fallbackTimer
+    const startIntroOnce = () => {
+      if (introStarted) return
+      if (fallbackTimer) window.clearTimeout(fallbackTimer)
+      if (overlayRef.current) overlayRef.current.style.pointerEvents = 'none'
+      gsap.set(overlayRef.current, { display: 'none', opacity: 0 })
+      introStarted = true
+      playIntro()
+    }
+
+    fallbackTimer = window.setTimeout(startIntroOnce, 12000)
+
     const mountedAt = performance.now()
     let finishStarted = false
     let finishTimeline
@@ -82,13 +94,11 @@ function Loader() {
       ) {
         finishStarted = true
         gsap.ticker.remove(tick)
+        if (overlayRef.current) overlayRef.current.style.pointerEvents = 'none'
         finishTimeline = gsap.timeline({
           onComplete: () => {
             gsap.set(overlayRef.current, { display: 'none' })
-            if (!introStarted) {
-              introStarted = true
-              playIntro()
-            }
+            startIntroOnce()
           },
         })
         finishTimeline.to(contentRef.current, {
@@ -103,6 +113,7 @@ function Loader() {
     gsap.ticker.add(tick)
 
     return () => {
+      if (fallbackTimer) window.clearTimeout(fallbackTimer)
       gsap.ticker.remove(tick)
       finishTimeline?.kill()
     }

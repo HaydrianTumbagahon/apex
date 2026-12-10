@@ -1,7 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { Flip } from 'gsap/Flip';
-import { teams } from '../data/teams';
+import { teams } from '../data/teamsLive';
 import Words from './Words';
 
 gsap.registerPlugin(Flip);
@@ -56,6 +56,39 @@ function Driver({ driver, teamLogo }) {
       </div>
       <span className="ap-team-driver-name">{driver.name}</span>
       <span className="ap-team-driver-number">{driver.number}</span>
+      <dl className="ap-team-driver-stats" data-fade>
+        <div>
+          <dt>Points</dt>
+          <dd>{driver.points === undefined || driver.points === null || driver.points === 'TBA' ? 'TBA' : driver.points}</dd>
+        </div>
+        <div>
+          <dt>Wins</dt>
+          <dd>{driver.wins === undefined || driver.wins === null || driver.wins === 'TBA' ? 'TBA' : driver.wins}</dd>
+        </div>
+        <div>
+          <dt>Podiums</dt>
+          <dd>{driver.podiums === undefined || driver.podiums === null || driver.podiums === 'TBA' ? 'TBA' : driver.podiums}</dd>
+        </div>
+        <div>
+          <dt>Poles</dt>
+          <dd>{driver.poles === undefined || driver.poles === null || driver.poles === 'TBA' ? 'TBA' : driver.poles}</dd>
+        </div>
+        <div>
+          <dt>Fastest laps</dt>
+          <dd>{driver.fastestLaps === undefined || driver.fastestLaps === null || driver.fastestLaps === 'TBA' ? 'TBA' : driver.fastestLaps}</dd>
+        </div>
+        <div>
+          <dt>Best finish</dt>
+          <dd>{driver.bestFinish === undefined || driver.bestFinish === null || driver.bestFinish === 'TBA' ? 'TBA' : driver.bestFinish}</dd>
+        </div>
+        <div>
+          <dt>Nationality</dt>
+          <dd>{driver.nationality === undefined || driver.nationality === null || driver.nationality === 'TBA' ? 'TBA' : driver.nationality}</dd>
+        </div>
+      </dl>
+      {driver.note && (
+        <p className="ap-team-driver-note" data-fade>{driver.note}</p>
+      )}
     </li>
   );
 }
@@ -81,20 +114,21 @@ function TeamDetail({ team, panelRef, closeRef, onClose }) {
     { label: 'Top driver points', value: topDriverPoints },
   ];
   const factRows = [...(team.facts ?? [])];
-  const generatedFacts = team.drivers.map((driver) => {
-    const values = [`${driver.points ?? 'TBA'} points`];
-    if (driver.wins !== undefined) values.push(`${driver.wins} wins`);
-    if (driver.note) values.push(driver.note);
-    return {
-      label: `${driver.number} ${driver.name}`,
-      value: values.join(' · '),
-    };
-  });
+  const generatedFacts = [];
   if (team.standing?.wins !== undefined) {
     generatedFacts.push({
       label: 'Constructors’ race wins',
       value: `${team.standing.wins} wins`,
     });
+  }
+  if (team.nationality) {
+    generatedFacts.push({ label: 'Nationality', value: team.nationality });
+  }
+  if (team.podiums !== undefined) {
+    generatedFacts.push({ label: 'Podiums', value: team.podiums });
+  }
+  if (team.fastestLaps !== undefined) {
+    generatedFacts.push({ label: 'Fastest laps', value: team.fastestLaps });
   }
   generatedFacts.forEach((fact) => {
     const existingIndex = factRows.findIndex((row) => row.label === fact.label);

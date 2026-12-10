@@ -7,6 +7,8 @@ import { Vector3 } from 'three';
 import { THETA_SIGN, WHEEL_ORIGIN } from './Wheel.jsx';
 
 const radians = (degrees) => (degrees * Math.PI) / 180;
+// Raising this moves the mobile wheel picture higher above the bottom sheet.
+const WHEEL_MOBILE_SHIFT_Y = 0;
 
 function wheelCameraPose(camera, aspect, size) {
   const pose =
@@ -54,7 +56,16 @@ function wheelCameraPose(camera, aspect, size) {
 
   const mobile = size.width < 767;
   const offsetX = mobile ? 0 : pose.offsetX;
-  const offsetY = mobile ? 0.18 : (pose.offsetY ?? 0);
+  const isWheelExplore =
+    state.mode === 'wheel-explore' ||
+    state.mode === 'wheel-explore-returning';
+  const mobileShiftY =
+    mobile && !isWheelExplore
+      ? WHEEL_MOBILE_SHIFT_Y * Math.max(0, Math.min(1, state.wheelIn))
+      : 0;
+  const offsetY = mobile
+    ? 0.18 + mobileShiftY
+    : (pose.offsetY ?? 0);
   if (mobile) {
     camera.setViewOffset(
       size.width,

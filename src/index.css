@@ -544,6 +544,9 @@ html::-webkit-scrollbar {
 }
 
 @media (max-width: 767px) {
+  .ap-tall .ap-ev:nth-of-type(2) {
+    top: calc(var(--i) * 90vh + 35vh);
+  }
   .ap-hero {
     padding-bottom: 56px;
   }
@@ -754,11 +757,11 @@ html::-webkit-scrollbar {
     right: var(--gutter);
     width: auto;
     min-width: 0;
-    top: auto;
-    bottom: max(16px, env(safe-area-inset-bottom));
+    top: calc(max(env(safe-area-inset-top, 0px), var(--gutter, 4vw)) + 12px);
+    bottom: auto;
     margin-block: 0;
     height: auto;
-    max-height: calc(100dvh - 32px);
+    max-height: calc(100dvh - max(env(safe-area-inset-top, 0px), var(--gutter, 4vw)) - 28px);
     transform: none;
     translate: none;
     overflow: visible;
@@ -1490,7 +1493,8 @@ html::-webkit-scrollbar {
   display: grid;
   width: 100%;
   grid-template-columns: repeat(var(--driver-count), minmax(0, 1fr));
-  align-items: center;
+  grid-template-rows: repeat(5, auto);
+  align-items: start;
   gap: clamp(12px, 2vw, 32px);
   margin: 0;
   padding: 0;
@@ -1499,6 +1503,8 @@ html::-webkit-scrollbar {
 .ap-team-driver {
   display: grid;
   min-width: 0;
+  grid-template-rows: subgrid;
+  grid-row: span 5;
   align-content: start;
   gap: clamp(8px, 1.6vh, 14px);
 }
@@ -1559,6 +1565,42 @@ html::-webkit-scrollbar {
     ui-monospace,
     monospace;
   font-variant-numeric: tabular-nums;
+}
+.ap-team-detail .ap-team-driver-stats {
+  display: grid;
+  min-width: 0;
+  margin: 2px 0 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.25);
+}
+.ap-team-detail .ap-team-driver-stats > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(4ch, auto);
+  align-items: baseline;
+  gap: 8px;
+  min-width: 0;
+  padding: 6px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.25);
+}
+.ap-team-detail .ap-team-driver-stats dt {
+  min-width: 0;
+  color: #a8a8a8;
+  font: 400 10px/1.3 'IBM Plex Mono', monospace;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+}
+.ap-team-detail .ap-team-driver-stats dd {
+  min-width: 0;
+  margin: 0;
+  color: var(--tc);
+  font: 600 12px/1.2 'IBM Plex Mono', monospace;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+.ap-team-detail .ap-team-driver-note {
+  margin: 4px 0 0;
+  color: #cfcfcf;
+  font: 400 11px/1.35 'IBM Plex Mono', monospace;
 }
 .ap-team-close {
   position: absolute;
@@ -1648,6 +1690,19 @@ html::-webkit-scrollbar {
   }
   .ap-team-drivers {
     gap: 12px;
+  }
+  .ap-team-detail .ap-team-driver-stats > div {
+    gap: 4px;
+    padding: 4px 0;
+  }
+  .ap-team-detail .ap-team-driver-stats dt {
+    font-size: 9px;
+  }
+  .ap-team-detail .ap-team-driver-stats dd {
+    font-size: 11px;
+  }
+  .ap-team-detail .ap-team-driver-note {
+    font-size: 10px;
   }
   .ap-team-detail-title {
     margin-bottom: 18px;
@@ -1978,7 +2033,7 @@ html::-webkit-scrollbar {
 
 /* ===== Step H: end footer ===== */
 :root {
-  --footer-outline: rgba(225, 6, 0, 0.55);
+  --footer-outline: #e10600;
 }
 #ap-showroom-cut {
   position: fixed;
@@ -2030,6 +2085,7 @@ html::-webkit-scrollbar {
   max-width: 100%;
   z-index: 2;
   margin: 0;
+  color: #fff;
   font-size: clamp(3.5rem, 14vh, 8rem);
   font-weight: 900;
   line-height: 0.82;
@@ -2407,6 +2463,13 @@ html::-webkit-scrollbar {
 }
 .ap-tall .ap-ev-card {
   width: min(30rem, 42vw);
+}
+@media (max-width: 767px) {
+  .ap-tall .ap-ev-card {
+    left: 56px !important;
+    right: var(--gutter, 4vw) !important;
+    width: auto;
+  }
 }
 .ap-ev-d + .ap-ev-d {
   margin-top: 12px;

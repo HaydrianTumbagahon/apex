@@ -358,7 +358,7 @@ export const teams = [
         slug: 'esteban-ocon',
         number: '#31',
         points: 7,
-        photo: 'TBA',
+        photo: '/drivers/Haas/2026haasf1teamrafcam01right.avif',
       },
       {
         name: 'Oliver Bearman',

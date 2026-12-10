@@ -119,6 +119,7 @@ function Scene() {
   return (
     <Canvas
       dpr={dpr}
+      style={{ touchAction: 'pan-y' }}
       gl={{ antialias: true, powerPreference: 'high-performance' }}
       shadows
       camera={{ fov: 35, near: 0.1, far: 200 }}

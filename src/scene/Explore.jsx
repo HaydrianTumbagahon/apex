@@ -26,6 +26,7 @@ export function enterExplore() {
   poseTween?.kill();
   state.setMode('entering');
   document.documentElement.style.overflow = 'hidden';
+  if (controls?.domElement) controls.domElement.style.touchAction = 'none';
   document.body.style.cursor = 'auto';
 
   poseTween = gsap.to(state.pose, {
@@ -65,6 +66,7 @@ export function enterWheelExplore() {
   wheelControls.update();
   document.documentElement.style.overflow = 'hidden';
   document.body.style.cursor = 'grab';
+  if (wheelControls?.domElement) wheelControls.domElement.style.touchAction = 'none';
   document.querySelectorAll('.ap-wh-stop').forEach((panel) => {
     gsap.to(panel, { autoAlpha: 0, duration: 0.15 });
   });
@@ -84,6 +86,7 @@ export function enterWheelExplore() {
 export function leaveWheelExplore() {
   if (state.mode !== 'wheel-explore') return;
   wheelControls.enabled = false;
+  if (wheelControls?.domElement) wheelControls.domElement.style.touchAction = 'pan-y';
   wheelExploreClose?.remove();
   wheelExploreHint?.remove();
   wheelExploreClose = null;
@@ -112,6 +115,7 @@ export function leaveExplore() {
   if (state.mode !== 'explore' || !controls || !camera) return;
 
   controls.enabled = false;
+  if (controls?.domElement) controls.domElement.style.touchAction = 'pan-y';
   state.setMode('returning');
 
   const returnPose = cameraToPose(camera.position, controls.target);
@@ -151,6 +155,7 @@ export function WheelExploreControls() {
   useEffect(() => {
     wheelControls = controlsRef.current;
     wheelCamera = activeCamera;
+    if (wheelControls?.domElement) wheelControls.domElement.style.touchAction = 'pan-y';
     return () => {
       wheelPoseTween?.kill();
       wheelExploreClose?.remove();
@@ -233,6 +238,7 @@ function Explore() {
     controls = controlsRef.current;
     camera = activeCamera;
     canvasSize = size;
+    if (controls?.domElement) controls.domElement.style.touchAction = 'pan-y';
 
     return () => {
       poseTween?.kill();
